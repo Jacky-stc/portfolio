@@ -1,0 +1,71 @@
+{
+  "slug": "vercel-performance-alerts-nano-banana-3",
+  "date": "2026-12-10",
+  "title": "Vercel expands web performance alerts and Google releases Nano Banana 3",
+  "summary": "Vercel opens custom LCP alerts to more teams, while Nano Banana 3 brings targeted image edits to the paid Gemini API.",
+  "tags": ["Vercel", "Web Performance", "Gemini API", "Image Editing"],
+  "image": "/images/vercel-performance-alerts-nano-banana-3.svg",
+  "imageAlt": "A web performance chart with a threshold line beside a stack of editable image layers",
+  "imageCaption": "Original illustration of web performance alerts and layered image editing.",
+  "sections": [
+    {
+      "heading": "Vercel expands access to alerts for real-user metrics",
+      "paragraphs": [
+        "On December 9, Vercel announced that Pro and Enterprise teams can create custom monitors for Speed Insights and Web Analytics without an Observability Plus subscription. Teams can set a threshold for the 75th percentile of Largest Contentful Paint (LCP) or detect an unusual drop in page views relative to recent traffic.",
+        "A frontend team can use an LCP alert to decide when to investigate a release, then check whether the slowdown is concentrated on a particular page or device. Speed Insights monitors still require Speed Insights Plus on the project. Web Analytics monitors require Web Analytics to be enabled, and newly enabled metrics need enough data to cover the evaluation window. Existing charges for custom monitors still apply."
+      ]
+    },
+    {
+      "heading": "Nano Banana 3 targets individual objects in an image",
+      "paragraphs": [
+        "On December 8, Google introduced Nano Banana 3 and made it available through the paid Gemini API. Google says the model can isolate an object from a tap, sketch or text prompt, generate images with transparent backgrounds, and separate a flat image into editable layers. Available controls vary by product.",
+        "For a product-image editor, targeted edits could let someone recolor one item while keeping the surrounding composition. An integration can keep the original alongside each revision and preview the result before applying it. Edges, shadows and embedded text are useful places to check when evaluating how well an edit preserves the rest of the image."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Vercel · Custom monitors for Speed Insights and Web Analytics · December 9, 2026",
+      "url": "https://vercel.com/changelog/create-custom-monitors-for-speed-insights-and-web-analytics"
+    },
+    {
+      "label": "Google · Nano Banana 3 announcement · December 8, 2026",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Vercel 擴大網頁效能告警支援，Google 推出 Nano Banana 3",
+      "summary": "Vercel 讓更多團隊設定自訂 LCP 告警，Nano Banana 3 則透過付費 Gemini API 提供物件級影像編輯。",
+      "tags": ["Vercel", "網頁效能", "Gemini API", "影像編輯"],
+      "imageAlt": "帶有告警門檻線的網頁效能圖表，旁邊是數個可編輯的影像圖層",
+      "imageCaption": "描繪網頁效能告警與圖層式影像編輯的原創插畫。",
+      "sections": [
+        {
+          "heading": "Vercel 擴大真實使用者指標的告警支援",
+          "paragraphs": [
+            "Vercel 在 12 月 9 日宣布，Pro 與 Enterprise 團隊可為 Speed Insights 和 Web Analytics 建立自訂監控，無須訂閱 Observability Plus。團隊可以為最大內容繪製（LCP）的第 75 百分位設定門檻，也能偵測相較近期流量異常下滑的頁面瀏覽量。",
+            "前端團隊可以用 LCP 告警判斷何時需要排查新版本，再確認變慢的情況是否集中在特定頁面或裝置。Speed Insights 監控仍要求專案啟用 Speed Insights Plus，Web Analytics 監控也需要先開啟該服務。剛啟用的指標要累積足以涵蓋評估時間窗的資料，原有的自訂監控費用仍適用。"
+          ]
+        },
+        {
+          "heading": "Nano Banana 3 可針對圖片中的個別物件編輯",
+          "paragraphs": [
+            "Google 在 12 月 8 日發表 Nano Banana 3，並透過付費 Gemini API 提供這款模型。Google 表示，模型可依點選位置、手繪標記或文字提示分離物件，生成透明背景圖片，也能將平面圖片拆成可編輯的圖層。各產品提供的操作方式有所不同。",
+            "商品圖編輯器可以運用局部編輯替單件商品換色，同時保留周圍構圖。整合時可以把原圖與每次修改的版本一起保留，讓使用者在套用前預覽。評估局部修改是否影響其餘畫面時，可以特別檢查物件邊緣、陰影與圖片中的文字。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vercel · Speed Insights 與 Web Analytics 自訂監控 · 2026 年 12 月 9 日",
+          "url": "https://vercel.com/changelog/create-custom-monitors-for-speed-insights-and-web-analytics"
+        },
+        {
+          "label": "Google · Nano Banana 3 發表公告 · 2026 年 12 月 8 日",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      ]
+    }
+  }
+}
