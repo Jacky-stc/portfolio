@@ -16,10 +16,28 @@
       ]
     },
     {
+      "heading": "What an LCP alert tells an on-call team",
+      "paragraphs": [
+        "LCP tracks when the largest eligible image or text block in the initial viewport is rendered. A p75 alert summarizes a distribution: about three quarters of the measured visits finish at or below that value. The same p75 can hide very different experiences, however. A few unusually slow sessions may barely move it on a busy site, while a shift in the mix of devices or landing pages can raise it even when no frontend code has changed.",
+        "Vercel’s example checks whether p75 crosses 2.5 seconds over a five-minute window. That is a concrete starting point for a busy project. On a quieter site, compare several windows against the volume of actual visits before routing the signal to an on-call channel. Also decide what the team should do when an alert fires. A threshold works well against a known performance target, while an anomaly alert can flag a change relative to recent traffic even if the metric remains within that target.",
+        "Suppose a storefront alert fires after a homepage release. First compare pages that changed with pages that stayed the same. If the regression follows the new hero image, reproduce it under a representative mobile profile and inspect when the browser discovers the request, how long it takes to download, and whether rendering waits after the bytes arrive. A late discovery suggests looking at markup or loading priority. A long transfer points toward asset size or delivery. A late render can send the investigation toward CSS, JavaScript, or main-thread work. Each finding leads to a different fix.",
+        "Page views and custom events offer context from a different angle. A drop in visits might come from an acquisition source, a landing-page failure, or analytics collection itself. A custom event for a checkout step can help show whether the drop reaches that part of the funnel. Check traffic and instrumentation before attributing the movement to a slow page. The alert gets an engineer to the evidence sooner, and the investigation establishes what changed."
+      ]
+    },
+    {
       "heading": "Nano Banana 3 targets individual objects in an image",
       "paragraphs": [
         "On December 8, Google introduced Nano Banana 3 and made it available through the paid Gemini API. Google says the model can isolate an object from a tap, sketch or text prompt, generate images with transparent backgrounds, and separate a flat image into editable layers. Available controls vary by product.",
         "For a product-image editor, targeted edits could let someone recolor one item while keeping the surrounding composition. An integration can keep the original alongside each revision and preview the result before applying it. Edges, shadows and embedded text are useful places to check when evaluating how well an edit preserves the rest of the image."
+      ]
+    },
+    {
+      "heading": "Designing a reviewable workflow for localized image edits",
+      "paragraphs": [
+        "Isolating an object and extracting a layer solve different problems. For a single color change, a shopper or designer usually wants one selectable object and a preview in context. Extracting layers is more useful when the same image has to be rearranged across several placements, such as a wide campaign banner and a narrow mobile card. Google says the model fills in areas previously hidden behind separated elements. The revealed pixels are generated, so a reviewer should inspect them if those areas will become visible in a new layout.",
+        "For a catalog workflow, start with an approved product image and keep it as the reference. Let the editor select the intended item and request one change at a time. An example is changing the color of a bag while preserving the hardware and label. Show the result next to the active revision and let the user accept or discard it. Keeping revisions also makes it possible to branch from an earlier edit when a later result drifts away from the approved appearance.",
+        "Evaluate the editor with real troublesome assets. Fine straps, translucent surfaces, reflections, and small text expose problems that can disappear at thumbnail size. Check transparent output over both light and dark backgrounds to reveal edge halos. For localized campaign art, review translated text and line breaks in the final crop. Keep material claims, required copy, and product identifiers under the same approval process as other published assets.",
+        "Multi-turn consistency is particularly relevant when an editor makes several changes in sequence. A useful acceptance exercise is to apply three edits, compare each revision against the original, and record which details changed outside the requested object. That gives a team a way to compare single-pass and iterative workflows on its own designs and decide when to offer a new preview, revert to a previous step, or hand the asset back for manual editing."
       ]
     }
   ],
@@ -49,10 +67,28 @@
           ]
         },
         {
+          "heading": "LCP 告警響起後，值班工程師可以查什麼",
+          "paragraphs": [
+            "LCP 衡量初始視窗內最大的合格圖片或文字區塊何時顯示。第 75 百分位表示約四分之三的受測造訪在這個時間內完成。相同的數值可能掩蓋不同的使用體驗。流量大的網站可能已有少量使用者遇到明顯延遲，整體 p75 卻幾乎不動。反過來，若當天的手機訪客變多，或某個原本較慢的入口頁突然成為主要流量來源，即使前端程式沒有更新，整體數值也可能上升。",
+            "Vercel 的範例以五分鐘時間窗檢查 LCP p75 是否超過 2.5 秒。這可以當成流量充足的專案的起點。流量較少時，可以先比對不同時間窗內的造訪數，再決定什麼訊號值得通知值班人員。若團隊已訂出效能預算，固定門檻可以反映實際目標。異常偵測適合拿來察覺偏離近期水準的變化，即使數值仍在既定目標內，也有機會提早注意到退化。",
+            "假設電商首頁改版後收到告警，可以先比較有變動的頁面與未改動的頁面。如果變慢的範圍集中在換過主視覺的首頁，就用具代表性的手機與網路條件重現，分別看瀏覽器幾時找到圖片請求、下載花多久、資料到齊後又等了多久才繪製。第一段拖長可以查看標記與載入優先順序。傳輸拖長可以確認圖片大小、格式與交付路徑。若下載完成後才卡住，就往樣式、指令碼或主執行緒工作查。這些線索分別對應不同修法。",
+            "頁面瀏覽量與自訂事件則提供另一個角度。瀏覽量下滑可能來自導流來源改變、入口頁故障，也可能是分析事件本身停止上報。若網站有結帳步驟的自訂事件，可以檢查變化是否也出現在轉換漏斗。假如只有某個瀏覽器的事件消失，可以先驗證埋點是否正常。若多個獨立訊號都在同一時間異動，再對照發布紀錄與錯誤紀錄，就比較容易縮小排查範圍。"
+          ]
+        },
+        {
           "heading": "Nano Banana 3 可針對圖片中的個別物件編輯",
           "paragraphs": [
             "Google 在 12 月 8 日發表 Nano Banana 3，並透過付費 Gemini API 提供這款模型。Google 表示，模型可依點選位置、手繪標記或文字提示分離物件，生成透明背景圖片，也能將平面圖片拆成可編輯的圖層。各產品提供的操作方式有所不同。",
             "商品圖編輯器可以運用局部編輯替單件商品換色，同時保留周圍構圖。整合時可以把原圖與每次修改的版本一起保留，讓使用者在套用前預覽。評估局部修改是否影響其餘畫面時，可以特別檢查物件邊緣、陰影與圖片中的文字。"
+          ]
+        },
+        {
+          "heading": "讓局部影像編輯保留可審核的版本",
+          "paragraphs": [
+            "分離單一物件與拆出整組圖層適合不同工作。單次換色通常只需要選到正確物件，再在原構圖中預覽。若同一張圖要重排成橫幅和手機卡片，拆出背景、商品與文字圖層更有用。Google 表示，拆分時模型會補出原本被物件遮住的部分。若新排版會露出那些區域，審稿時要特別檢查模型補出的內容，例如桌面的紋理是否接得起來，或移開商品後是否留有原來的陰影。",
+            "以商品目錄為例，可以從已核准的照片開始，讓編輯者每次只選一件商品或一個區域，再送出一項修改。譬如把包包換成另一個色號，同時保留五金與標籤。介面可以讓人並排對照目前版本與候選結果，以便接受、捨棄或回到上一版。若後續修改逐漸偏離核准的造型，也可以從較早的版本另開一條修改路徑，避免每次都從頭重做。",
+            "測試時可選用難處理的現有素材。細背帶、半透明材質、反光與小字，在縮圖上容易看出整體效果，放大後才看得出瑕疵。透明輸出可分別放在深色和淺色底上檢查，避免邊緣殘留原背景色。若要替宣傳圖換語言，還要在實際版位檢查譯文、斷行與裁切。商品編號和材質標示通常也需要和其他刊登素材一樣經過核對。",
+            "連續進行多次修改時，可以用同一張核准圖做一輪驗收。依序修改三個物件，每一步都記錄指定區域以外是否出現變動，例如人物表情、商品幾何結構或文字位置是否偏移。再用相同素材做一次把要求合在一起的編輯，比較兩種流程的審稿成本。這樣可以依團隊常用的素材判斷，哪些任務適合逐步預覽，哪些任務應直接退回設計端手動處理。"
           ]
         }
       ],
