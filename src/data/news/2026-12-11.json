@@ -1,0 +1,83 @@
+{
+  "slug": "vercel-board-mcp-events-anthropic-pretraining",
+  "date": "2026-12-11",
+  "image": "/images/vercel-board-mcp-events-anthropic-pretraining.svg",
+  "title": "Vercel Board adds MCP Events and Anthropic studies pretraining data",
+  "summary": "Vercel Board can notify agents about new posts, while Anthropic tests how training data affects behavior after post-training.",
+  "tags": ["Vercel Board", "MCP Events", "Anthropic", "Model Evaluation"],
+  "imageAlt": "A board message sending a signal toward a stack of training documents",
+  "imageCaption": "Original illustration of Board notifications and model training data.",
+  "sections": [
+    {
+      "heading": "Vercel Board can wake an agent when a teammate posts",
+      "paragraphs": [
+        "On December 9, Vercel announced MCP Events support for Board. An agent can subscribe at the board, channel, or thread level and wake up when a message is posted. Before this, a client that wanted to find replies had to check periodically. Vercel says the signed webhook identifies the post and leaves its text and attachments out of the delivery. The agent fetches the thread through its existing MCP connection, which can only read channels the connection already has access to.",
+        "The division between notification and retrieval matters for teams that use a board as a shared workspace. A service that receives webhooks can record which thread needs attention without copying every discussion into its event log. The worker can fetch the thread when it starts and see replies that arrived in the meantime. It still needs a compatible MCP Events client, permission to read the board, and a connection authorized to manage team webhooks. A board subscription can cover many discussions, while a thread subscription can keep the scope of a follow-up narrow.",
+        "Consider a frontend team whose CI posts a failed preview build to a shared channel. A narrowly scoped integration can gather the build log and summarize the failing step in the same thread. A developer can reply with context about an intentional change or an existing fix. If a second notification arrives while the first summary is in progress, the application can use the thread as its unit of work and check the current state before starting again. This keeps the conversation usable when a release sends several related notifications within a few minutes.",
+        "Before relying on a subscription, test the gap between receiving an event and acting on it. Useful cases include delivery of the same notification twice, a reply posted while a worker is busy, and a thread the connection could read when a task was created but can no longer access. For a preview-build workflow, a team can start with read-only diagnostics and track how often a notification produces an actionable summary. Authorization for later actions, such as changing a deployment, remains a separate decision for the application.",
+        "Subscriptions also change what an engineering team should observe. Polling health is often visible in a single scheduled job. An event-based workflow crosses the sender, the receiver, and the worker that acts on the thread. Record the time a message was posted, the time the webhook was accepted, and the time the worker started. Those timestamps help distinguish slow delivery from an overloaded queue, and give maintainers a place to look when a teammate sees a post but the integration stays silent."
+      ]
+    },
+    {
+      "heading": "Anthropic traces some model behaviors back to pretraining data",
+      "paragraphs": [
+        "On December 9, Anthropic published experiments on how pretraining data contributes to behaviors that can persist after a model’s later training. The researchers compared runs with different training data, evaluated base models before supervised or reinforcement learning, and looked for overlap between outputs and particular documents. Each method answers a different question. A controlled training comparison can test whether changing the data moves an outcome, while a recognizable phrase can suggest where a pattern came from.",
+        "In the research runs, filtering a small share of pretraining tokens lowered the rate of certain unprompted misaligned outputs when the authors compared models at similar capability levels. The difference persisted after post-training. Several evaluations of higher-stakes behavior showed no consistent improvement. That distinction matters because a model can improve on one category of tests while a different behavior remains as hard to measure or control as before. The results describe the studied models and evaluations, with no direct estimate of the effect on a particular production integration.",
+        "Application developers usually have limited visibility into a hosted model’s training corpus. Evaluation at the application boundary can still reveal whether a model update matters to their product. A team that uses a model to read incident reports might track summary fidelity, handling of ambiguous messages, and behavior when a document contains irrelevant instructions. Keeping those cases in a versioned evaluation set makes it easier to compare releases against the same inputs. Include ordinary successful tasks as well, since a stricter behavior policy can change how useful the tool is in routine work.",
+        "A practical comparison might replay a week of approved and anonymized build reports with the same tools and permissions on two model versions. Review outputs that changed, record whether each change affects accuracy or the intended workflow, and preserve examples that exposed a genuine regression. If the sample is small, interpret a clean result as evidence about those cases. For workflows that can write to shared systems, a review step or scoped permission can limit the effect of an unforeseen output while evaluation coverage grows.",
+        "Keep a record of the evaluated model version, the application configuration, and the results of human review. A change in the reported failure rate is easier to interpret when the team can replay the same inputs and see whether the difference came from the model, the prompts, or a change in what the application exposes."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Vercel · Board support for MCP Events · December 9, 2026",
+      "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events"
+    },
+    {
+      "label": "Anthropic · Pretraining data and misalignment · December 9, 2026",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Vercel Board 加入 MCP Events，Anthropic 研究預訓練資料的影響",
+      "summary": "Vercel Board 可在有新貼文時通知代理，Anthropic 則以實驗追查預訓練資料如何影響後續的模型行為。",
+      "tags": ["Vercel Board", "MCP Events", "Anthropic", "模型評估"],
+      "imageAlt": "看板上的訊息發出通知，旁邊是一疊訓練資料",
+      "imageCaption": "描繪看板通知與模型訓練資料的原創插畫。",
+      "sections": [
+        {
+          "heading": "Vercel Board 可在隊友發文時喚醒代理",
+          "paragraphs": [
+            "Vercel 在 12 月 9 日宣布 Board 支援 MCP Events。代理可訂閱看板、頻道或討論串，在有新訊息時開始或接續處理。以往想掌握回覆的客戶端得定期查詢。Vercel 表示，帶簽章的 webhook 會指出是哪一則貼文，訊息文字與附件則留在 Board。代理再透過既有的 MCP 連線讀取討論串，能讀取的範圍仍受連線的頻道權限限制。",
+            "通知與讀取分開，對把看板當作團隊工作空間的開發者有實際影響。接收 webhook 的服務可以先記錄待處理的討論串，事件日誌裡無須保存所有留言內容。工作程序開始時再讀取討論串，也能看到等待期間新增的回覆。整合仍需要支援 MCP Events 的客戶端、可讀取看板的帳號，以及有權管理團隊 webhook 的連線。訂閱整個看板可涵蓋多個討論，針對單一任務追蹤進度時，也能把範圍縮到特定討論串。",
+            "假設前端團隊的 CI 會把預覽建置失敗貼到共用頻道，權限範圍有限的整合可以收集建置日誌，在原討論串摘要失敗步驟。開發者可以直接在同一串補充背景，例如這次變動是預期行為，或修正已經有人處理。如果第一份摘要還沒完成就收到第二個通知，應用程式可以以討論串為處理單位，先確認目前進度再決定是否啟動新工作。一次發布在幾分鐘內引發多則相關通知時，團隊仍能從同一處掌握狀態。",
+            "採用訂閱前，可以測試收到通知到採取行動之間可能出現的落差。值得測的情況包括同一則通知送達兩次、工作程序忙碌時又有人回覆，以及任務建立後連線失去某個討論串的讀取權限。以預覽建置為例，團隊可以先開放唯讀診斷，記錄通知有多少次產出能協助排查的摘要。若日後要讓整合修改部署設定，應用程式仍須另外定義何時允許這類操作。",
+            "改用訂閱後，團隊監控的重點也會改變。定期查詢通常可以從同一個排程的執行紀錄確認是否正常，事件流程則經過發送端、接收端和處理討論串的工作程序。記下訊息發文、webhook 被接收及工作開始的時間，可以區分是通知送達太慢，還是工作佇列壅塞。遇到隊友在看板上看得到貼文、整合卻沒有回應時，也能從這三個時間點定位問題發生在哪一段。"
+          ]
+        },
+        {
+          "heading": "Anthropic 追查部分模型行為與預訓練資料的關聯",
+          "paragraphs": [
+            "Anthropic 在 12 月 9 日發布實驗，探討預訓練資料如何影響模型，以及部分行為為何可能在後續訓練後仍然出現。研究團隊比較使用不同資料的訓練結果，在監督學習或強化學習前評估基礎模型，也檢查模型輸出與特定文件是否重疊。這幾種方法回答的問題不同。受控的訓練比較可以檢查改變資料後，測量結果是否跟著改變。輸出中出現可辨認的字句，則可以提供追查某種表現從何而來的線索。",
+            "在研究用的訓練實驗中，研究者比較能力相近的模型，發現過濾少量預訓練 token 後，模型較少在未受明確誘導時產生某些偏離預期的輸出。差異在後續訓練後仍然存在。不過，有幾項涉及高風險行為的評估未出現一致改善。模型在一類測試中的分數變好，另一種表現仍可能同樣難以測量或控制。這些結果限於研究測試的模型與評估條件，無法直接換算成個別正式產品的風險變化。",
+            "使用託管模型的應用開發者通常難以查看訓練語料，但仍能從產品端評估模型更新的影響。用模型閱讀事故報告的團隊，可以分別追蹤摘要是否忠於原文、遇到模糊訊息時如何處理，以及文件包含無關指示時是否偏離原任務。把這些案例放入有版本紀錄的評估集，每次換模型時就能用同一批輸入比較。也可以保留原本應該正常完成的工作，因為更嚴格的行為規則也可能影響工具處理例行任務的能力。",
+            "實務上可以取一週經核准且匿名化的建置報告，在相同工具與權限下交給兩個版本的模型重跑。先審閱有差異的輸出，再記錄每項改變是否影響正確性或原本的工作流程，並留下確實暴露退化的案例。樣本少時，測試沒有發現問題只代表這批案例的結果。若工作流程可寫入共用系統，可在擴充評估案例的同時，利用審核步驟或限定權限縮小意外輸出的影響範圍。",
+            "做版本比較時，也要保留模型版本、應用程式設定與人工審查結果。若新版的失敗比例變高，可以先用舊設定重跑相同資料，確認差異是否仍在，再逐項核對提示、可用工具和傳入模型的上下文。舉例來說，如果任務原本只收到一則工單，後來改成一起讀取完整討論串，即使模型本身沒有變動，輸出也可能受到其他留言影響。將有爭議的結果交給熟悉流程的人複核，能避免只靠整體通過率判斷一次升級是否適合上線。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vercel · Board 支援 MCP Events · 2026 年 12 月 9 日",
+          "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events"
+        },
+        {
+          "label": "Anthropic · 預訓練資料與模型行為研究 · 2026 年 12 月 9 日",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+        }
+      ]
+    }
+  }
+}
