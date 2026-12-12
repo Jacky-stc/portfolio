@@ -1,0 +1,106 @@
+{
+  "slug": "gpt-6-3-astra-vercel-sha-256",
+  "date": "2026-12-12",
+  "image": "/images/gpt-6-3-astra-vercel-sha-256.svg",
+  "title": "OpenAI releases GPT-6.3 Astra and Vercel deploys SHA-256 repositories",
+  "summary": "GPT-6.3 Astra adds audio, selective video review and long-running reasoning in Responses, while Vercel supports GitHub’s SHA-256 object format.",
+  "tags": ["OpenAI", "Responses API", "Vercel", "Git"],
+  "imageAlt": "A video timeline with a selected frame beside a branch of Git objects",
+  "imageCaption": "Original illustration of selected video evidence and linked Git objects.",
+  "sections": [
+    {
+      "heading": "GPT-6.3 Astra brings direct audio and selective video review to the API",
+      "paragraphs": [
+        "On December 11, OpenAI released GPT-6.3 Astra for tasks including coding, visual design, and research. The model is available in both Responses and Chat Completions. The Responses API is where OpenAI documents direct audio input and the video understanding tool. In a video task the model can choose which segments to inspect and return to part of a recording to sample more frames or listen to the audio. Applications that use Chat Completions should check endpoint support before assuming that a model ID change also enables these features.",
+        "That distinction is useful in frontend bug triage. A developer can attach a recording of an animated dialog and ask the model to locate the point at which the focus indicator disappears. A report can then display the relevant timestamp beside a short description, giving a reviewer a place to start. Video can show what happened on screen, while a browser trace or a reproduction in the affected environment can establish what caused it. A useful workflow preserves both pieces of evidence and labels an inferred cause as a hypothesis.",
+        "Direct audio input may also help when the evidence is a sound rather than a sentence. For example, an accessibility review could ask whether an application played two notification sounds during a single interaction. If the deliverable is a searchable transcript or a subtitle file, the evaluation should still check the completeness and timing of the output. Selective review serves questions about specific moments. Tests for transcription and captions should cover the recording across its full duration, including quiet passages and speaker changes.",
+        "A useful review screen can show the recording, the segment selected by the model, and the reviewer’s final assessment side by side. If the model describes a keyboard interaction, the reviewer can check whether the pointer or focus indicator is visible and whether the clip actually establishes which input was used. For reports with sensitive content, decide which portions of a recording are needed before sending it to the API. A short clip and a reproducible test case may be enough for a narrowly scoped question."
+      ]
+    },
+    {
+      "heading": "Persistent reasoning changes how an application handles a long request",
+      "paragraphs": [
+        "The Responses API also adds persistent reasoning in beta. OpenAI says developers can give the model up to 24 hours per turn to work toward a goal, use tools, and check intermediate results. That upper bound can accommodate a long task, but the interface still needs an application-level definition of success. A task to review a component library could specify the pages to examine, the evidence to attach, and the conditions under which a human should take over.",
+        "For the frontend, a long task is better represented as a job with an identity and a status that survives a refresh. The user may close the tab while work is queued or leave after seeing an intermediate result. When they return, they should see the same job and understand whether it is working, complete, or waiting for input. Separate progress from proof of completion: the fact that a tool ran says little about whether the final output answers the original request.",
+        "Before migrating a production flow, replay representative tasks on the old and new model. Include a normal short request, a recording that requires inspection of a specific moment, and a longer job that returns incomplete evidence. Compare accepted outputs, latency, and request cost using the same inputs and review criteria. An interface that offers a quick path for simple tasks can reserve longer runs for requests that benefit from multiple checks.",
+        "Exercise failure states before release. Simulate a tool timeout, missing evidence, and a task that needs an answer from a reviewer. The job screen can distinguish those outcomes while retaining any useful partial work. A component review report can also list pages inspected and questions still open so another engineer can pick up the work from the report itself."
+      ]
+    },
+    {
+      "heading": "Vercel can deploy GitHub repositories using SHA-256 object IDs",
+      "paragraphs": [
+        "On December 10, Vercel announced that its GitHub integration can deploy repositories using Git’s SHA-256 object format. Vercel says the deployment integration requires no extra configuration and is available on all plans. GitHub lets teams choose the format when creating a repository and fixes the choice at creation. The format governs identifiers for Git objects such as commits and blobs.",
+        "A successful preview deployment answers whether the hosting integration can build the repository. A team still needs to check its own release tooling. Scripts sometimes assume that a full commit identifier has exactly 40 hexadecimal characters, the length of a SHA-1 identifier. A full SHA-256 identifier has 64. A fixed-width database column, a validation rule, or a cache key builder that silently truncates the value can cause trouble even when the build is green.",
+        "For a new frontend project, a pilot repository can exercise the entire release path. Push a commit, open a pull request, check that the preview shows the expected revision, and follow that reference through build logs, release notes, and any deployment dashboard maintained by the team. Verify that a link opened later still points to the same build. Displaying a short prefix in the UI is convenient, while storing the complete identifier lets other systems correlate the exact revision.",
+        "The pilot is also a chance to check references across systems that see different versions of a branch. When a pull request is rebuilt after a new push, the preview may move forward while a release record still refers to the earlier commit. Compare full identifiers before linking those records. If the application shortens them for readability, keep the display value and the lookup value separate so a later audit can retrieve the original artifact."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenAI API · December 11 changelog",
+      "url": "https://developers.openai.com/api/docs/changelog"
+    },
+    {
+      "label": "OpenAI API · GPT-6.3 Astra model reference",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    },
+    {
+      "label": "Vercel · SHA-256 repository deployment · December 10",
+      "url": "https://vercel.com/changelog/github-sha-256-repositories-are-now-supported-on-vercel"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "OpenAI 發布 GPT-6.3 Astra，Vercel 支援部署 SHA-256 儲存庫",
+      "summary": "GPT-6.3 Astra 在 Responses API 支援音訊、影片片段理解與長時間推理，Vercel 則支援 GitHub 的 SHA-256 物件格式。",
+      "tags": ["OpenAI", "Responses API", "Vercel", "Git"],
+      "imageAlt": "標出選取影格的影片時間軸，旁邊是一組相連的 Git 物件",
+      "imageCaption": "描繪影片取樣與 Git 物件關聯的原創插畫。",
+      "sections": [
+        {
+          "heading": "GPT-6.3 Astra 讓 API 直接接收音訊並選擇影片片段",
+          "paragraphs": [
+            "OpenAI 在 12 月 11 日發布 GPT-6.3 Astra，應用情境包含程式開發、視覺設計和研究。Responses 與 Chat Completions 都可呼叫這個模型。官方將直接接收音訊與影片理解工具列在 Responses API 下。處理影片時，模型可自行選擇要查看的區段，也可以回到同一段取樣更多影格或聆聽音訊。既有程式若使用 Chat Completions，升級前需要確認各端點支援的功能，才能判斷只換模型識別碼是否足夠。",
+            "這項能力可以用在前端問題分類。例如，開發者可附上對話框的動畫錄影，請模型找出焦點指示消失的時間點。報告可以在簡短描述旁標出時間，讓審查者直接定位。影片能呈現畫面上發生了什麼，瀏覽器效能追蹤或在受影響環境重現問題，則有助於釐清原因。工作流程可以把兩種證據都保留下來，並清楚標記尚待驗證的原因。",
+            "證據是聲音而非語句時，直接提供音訊也有用途。例如，無障礙審查可以檢查一次操作是否觸發兩聲通知。若交付物是可搜尋的逐字稿或字幕檔，驗收仍須確認內容完整性與時間對齊。抽查片段適合回答特定時間點的問題，測字幕時則應涵蓋整段錄音，包括安靜片段、說話者切換，以及多個人同時說話的情況。",
+            "審查畫面可並列錄影、模型取樣的片段及人工判定。如果模型描述了一次鍵盤操作，審查者就能查看當時有沒有指標或焦點提示，以及該片段是否足以判定使用者採用了哪種輸入方式。報告包含敏感內容時，也可以先確認哪段錄影有必要送到 API。問題範圍明確時，一小段影像配上一份可重現的測試案例，通常就能讓審查者繼續查證。"
+          ]
+        },
+        {
+          "heading": "持續推理讓應用程式以工作狀態呈現長時間請求",
+          "paragraphs": [
+            "Responses API 也推出測試版的持續推理。OpenAI 表示，開發者可讓模型每回合最多用 24 小時處理目標、操作工具及檢查中間結果。這個上限能容納耗時工作，應用程式仍須定義什麼算完成。例如，元件庫審查可以事先指定要查看的頁面、必須附上的證據，以及應交由人員接手的條件，讓審查者能看出交付結果是否符合原始要求。",
+            "對前端而言，長時間請求適合以有識別碼的工作呈現，重新整理後仍可查到狀態。使用者可能在工作排隊時關閉分頁，也可能在看完中間結果後先離開。回來時應能找到同一筆工作，知道它仍在執行、已完成，還是等候輸入。畫面上的進度與驗收證據應各自呈現。工具執行過，頂多代表某個步驟發生了，完成結果仍須對照原本的要求。",
+            "正式流程換模型前，可以用同一組具有代表性的任務重跑舊版與新版。測試可包含一般短請求、必須辨認特定瞬間的錄影，以及完成後仍缺少證據的長工作。在相同輸入與審查標準下，比較可接受的輸出比例、等待時間及請求成本。介面可以保留簡單任務的快速路徑，讓真正需要多次查核的要求使用較長的執行時間。",
+            "失敗狀態也值得在上線前演練。可以讓工作在處理途中遇到工具逾時、證據不足或需要人工補件，確認前端能區分是否還在執行、是否已有可供查閱的部分結果，以及使用者是否需要採取行動。若畫面允許重試，可先提示目前工作的狀態並沿用既有紀錄，讓回到分頁的使用者知道先前的工作去了哪裡。",
+            "長時間任務還需要一個可辨識的交付位置。以檢查元件庫為例，若結果只藏在最後一則訊息裡，接手的人要重新翻找過程才能確認檢查範圍。可以讓報告列出已檢查的頁面、尚無法驗證的項目與可重現問題的線索。即使收到通知的同事從未打開原本的執行畫面，也能直接判斷下一步。"
+          ]
+        },
+        {
+          "heading": "Vercel 支援部署使用 SHA-256 物件識別碼的 GitHub 儲存庫",
+          "paragraphs": [
+            "Vercel 在 12 月 10 日宣布，GitHub 整合可部署採用 Git SHA-256 物件格式的儲存庫。Vercel 表示，部署端無須額外設定，所有方案都可使用。GitHub 讓團隊在建立儲存庫時選擇格式，建立後即固定。這個格式決定 Git 如何為提交、檔案內容等物件產生識別碼。",
+            "預覽部署成功，能確認託管整合可建置該儲存庫。團隊自己的發布工具仍要檢查。指令碼有時假設完整提交識別碼一定是 40 個十六進位字元，這是 SHA-1 的長度，SHA-256 則是 64 個。固定長度的資料欄、識別碼格式驗證，或在產生快取鍵時截掉後半段的程式，都可能讓建置順利完成後，其他流程仍然出錯。",
+            "若是新前端專案，可以用測試儲存庫檢查整條發布路徑。先推送提交並開啟拉取請求，確認預覽對應預期的版本，再一路查看建置日誌、發布說明及團隊自管的部署儀表板是否能追到同一筆提交，也可確認稍後打開連結時仍會前往正確的建置。畫面可以顯示短版識別碼方便辨讀，系統間關聯資料時則保留完整值，才能確認各處記錄的是同一個版本。",
+            "試跑時也可檢查不同系統看到的分支版本是否一致。拉取請求在新提交推送後會重新建置，預覽可能已指向新版，但發布紀錄仍引用較早的提交。在連結兩筆紀錄前，可以核對完整識別碼。若介面為了可讀性縮短識別碼，應讓畫面的顯示值與實際查詢值各有用途，日後才能準確調出當時的建置產物。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenAI API · 12 月 11 日更新紀錄",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        },
+        {
+          "label": "OpenAI API · GPT-6.3 Astra 模型參考",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        },
+        {
+          "label": "Vercel · SHA-256 儲存庫部署 · 12 月 10 日",
+          "url": "https://vercel.com/changelog/github-sha-256-repositories-are-now-supported-on-vercel"
+        }
+      ]
+    }
+  }
+}
