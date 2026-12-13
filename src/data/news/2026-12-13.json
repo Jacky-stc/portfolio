@@ -1,0 +1,93 @@
+{
+  "slug": "railway-websites-ai-sdk-stream-retries",
+  "date": "2026-12-13",
+  "image": "/images/railway-websites-ai-sdk-stream-retries.svg",
+  "title": "Railway launches Websites and AI SDK improves stream retries",
+  "summary": "Railway brings static and dynamic frontends into the same project as backend services, while AI SDK 7.1.5 retries eligible failures before stream output.",
+  "tags": ["Railway", "CDN", "AI SDK", "Streaming"],
+  "imageAlt": "A browser window connected to CDN nodes and a stream timeline with a retry arrow",
+  "imageCaption": "Original illustration of CDN delivery and an early stream retry.",
+  "sections": [
+    {
+      "heading": "Railway puts frontend deployments behind its CDN",
+      "paragraphs": [
+        "In its December 10 changelog, Railway introduced Railway Websites, a service type for running a frontend in the same project as backend services. Purely static output is delivered through Railway’s CDN without a running application container. Railway also supports dynamic frontends through the same service type. Its documentation says detection runs on each deploy, so adding server-rendered routes can switch a website to dynamic and removing them can switch it back on a later push.",
+        "This gives a frontend team a reason to classify routes before changing its deployment. A documentation page whose HTML can be generated at build time has different runtime needs from an account page that reads a session before responding. A browser-rendered dashboard can also ship as static assets while calling a backend at runtime. Hosting the services together in one project helps organize the deployment, while the application still determines how credentials, origins, and browser requests work.",
+        "The first routes to verify are the ones that behave differently when opened directly. An SPA may need its shell returned for known client routes, while a prerendered site can serve separate HTML for each published article and an actual 404 for a missing one. In a preview, open a nested route in a fresh tab, refresh it, and request an invented path. Check status codes and the HTML as well as the screen, since a generic shell can look correct after JavaScript runs while returning an unexpected response to crawlers.",
+        "Run the check again after a representative application change. A route that starts using request-time data can affect the deployment mode even if the rest of the site stays static in practice. Record which artifact the pipeline produced and whether the resulting deploy has a runtime service. Test a request with a session and one without it. Also check whether a backend outage leaves the static shell usable and whether the frontend presents the failure clearly. That gives the team a baseline for later framework or hosting changes.",
+        "Asset caching deserves its own check when moving an existing frontend. HTML can refer to filenames that change with each build. Open a page before deployment, leave the tab running, and then navigate to another route after deploying. A lazy-loaded chunk from the earlier version may still be requested. Check whether the application recovers, whether a reload resolves the problem, and whether users risk losing unsaved work. Repeat with the new version in a clean browser session to separate stale client state from a release that produced broken URLs."
+      ]
+    },
+    {
+      "heading": "AI SDK retries some failures before a stream produces output",
+      "paragraphs": [
+        "Vercel released AI SDK 7.1.5 on December 12. The patch lets streamText retry a retryable provider error delivered inside a stream, provided that the attempt has produced no output and retries remain. A provider can accept a request and open the stream before reporting a temporary overload, so the application may already have a connection when the failure arrives. The release notes describe a shared budget for failures that happen during the request and failures that arrive in the stream before output.",
+        "That shared budget affects the wait a user experiences. For example, a budget of two retries allows up to three provider attempts on the normal path, even if the first failure happens while making the request and the second arrives after the stream opens. The SDK uses the same backoff schedule for both. An explicit retry through streamRetries or onError starts a fresh budget according to Vercel, so an application with additional retry logic should measure the total time spent waiting rather than count SDK attempts in isolation.",
+        "In a chat UI, the distinction between an open connection and visible output is important. Show a pending state while the first answer is being generated, and measure time to first visible content separately from the time needed to open the connection. If a retry succeeds, the pending state can lead into a single response. If error recovery runs out of attempts, give the user a clear way to retry while keeping their original message. Once text is visible, decide how the UI labels an incomplete answer so it remains legible in conversation history.",
+        "A controlled provider stub can check three cases before an upgrade. Return a retryable error before any output and then a successful answer, return the same error until the budget is exhausted, and return an error after some text. For each case record the provider attempts, the request duration, and what the browser renders. The late-error case should exercise the application’s partial-result handling. Check whether logging correlates all provider attempts to one user action so a retry can be distinguished from a second message or an accidental double submission.",
+        "If an alert tracks request failures, review its denominator after upgrading. One failed provider attempt can end in a successful user request, so count those outcomes separately. The attempt count helps track provider reliability and the user request count helps track the product experience. Watch the tail of the first-output latency distribution as well, because successful retries still spend time waiting.",
+        "Test cancellation during backoff as well. Stop the first request before the next attempt and send a new message in the same conversation. Check that late events from the old request cannot appear in the new response, and that persisted conversation history shows each outcome correctly."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Railway · Railway Websites announcement · December 10",
+      "url": "https://railway.com/changelog/2026-12-11-railway-websites"
+    },
+    {
+      "label": "Railway · Websites documentation",
+      "url": "https://docs.railway.com/websites"
+    },
+    {
+      "label": "Vercel · AI SDK 7.1.5 release · December 12",
+      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.5"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Railway 推出 Websites，AI SDK 改善串流重試",
+      "summary": "Railway 讓靜態和動態前端可與後端服務放在同一個專案，AI SDK 7.1.5 則可重試輸出前的部分串流錯誤。",
+      "tags": ["Railway", "CDN", "AI SDK", "Streaming"],
+      "imageAlt": "連到 CDN 節點的瀏覽器視窗，旁邊是帶有重試箭頭的串流時間軸",
+      "imageCaption": "描繪 CDN 交付與串流輸出前重試的原創插畫。",
+      "sections": [
+        {
+          "heading": "Railway 將前端部署納入 CDN",
+          "paragraphs": [
+            "Railway 在 12 月 10 日的更新紀錄介紹 Railway Websites，讓前端與後端服務可以放在同一個專案。純靜態輸出由 Railway CDN 交付，無須維持應用程式容器。這個服務類型也支援動態前端。依官方文件，平台會在每次部署時重新偵測，因此加入伺服器端渲染路由可能使網站轉成動態部署，移除後則可能在後續推送時回到靜態部署。",
+            "對前端團隊而言，調整部署前可以先盤點各條路由。建置時就能輸出 HTML 的文件頁，和必須先讀取登入狀態才回應的帳戶頁，執行需求不同。儀表板也可以把瀏覽器端程式當成靜態資產交付，再由瀏覽器呼叫後端。把服務放進同一個專案有助於管理部署，憑證如何傳送、來源如何配置，以及瀏覽器如何發出請求，仍由應用程式本身決定。",
+            "第一批值得驗證的是直接打開時行為會改變的路由。單頁應用程式可能需要為已知的客戶端路徑回傳入口頁，預先渲染的網站則可以為每篇已發布文章提供獨立 HTML，並對不存在的路徑回傳真正的 404。在預覽站開新分頁載入巢狀路徑，重新整理，再請求一個不存在的網址。除了畫面，也要檢查狀態碼和 HTML。通用入口頁在 JavaScript 執行後可能顯示正確，但爬蟲收到的回應仍可能不符合預期。",
+            "也可以做一次具代表性的程式變動，再重跑檢查。某條路由開始使用請求當下的資料時，即使其餘頁面仍可靜態交付，整次部署的模式也可能改變。記下管線產出的檔案與實際部署有沒有執行中的服務，並分別測試帶登入狀態與未登入的請求。若後端暫時無法使用，還可以確認靜態入口能否正常開啟，以及前端是否能清楚顯示失敗原因，留作日後更換框架或託管服務的比較基準。",
+            "搬遷既有前端時，也可以單獨測試資產快取。每次建置後，HTML 引用的資產檔名可能不同。先在部署前開啟一個頁面並保留分頁，等新版上線後再導覽到另一條路由。舊分頁可能在這時才請求上一版的延遲載入檔案。檢查應用程式能否自行恢復、重新整理是否有效，以及使用者有沒有可能因此遺失尚未儲存的內容。接著用乾淨的瀏覽器工作階段開啟新版，區分是舊客戶端狀態造成的問題，還是新版輸出的網址本身有誤。"
+          ]
+        },
+        {
+          "heading": "AI SDK 可重試尚未產生輸出的部分串流錯誤",
+          "paragraphs": [
+            "Vercel 在 12 月 12 日發布 AI SDK 7.1.5。當供應商在串流中回傳可重試的錯誤，且當次嘗試尚未產生輸出、重試額度也還有剩餘時，streamText 可以再次嘗試。供應商可能先接受請求並開啟串流，之後才回報暫時超載，因此應用程式收到錯誤時可能已經有一條連線。依版本說明，發出請求時遇到的失敗，以及串流開始後、產生輸出前的錯誤，共用同一筆重試額度。",
+            "共用額度也會影響使用者等待的時間。例如，允許重試兩次時，一般流程最多會呼叫供應商三次。即使第一次是在發請求時失敗，第二次是在串流開啟後回錯，兩者也按同一套退避時程重試。Vercel 說明，透過 streamRetries 或 onError 明確發起重試時，會另起一筆額度。因此，若應用程式本身也會重試，需要量測使用者實際等了多久，並計入 SDK 與應用層的嘗試。",
+            "在聊天介面裡，已連線和使用者看到內容是兩個不同的時間點。在生成第一段答案時可顯示等待狀態，並分開量測開啟連線及第一段可見內容出現的時間。重試成功時，等待狀態可以接到同一則回答。若重試用盡，使用者可以在保留原訊息的情況下再次嘗試。已有文字顯示後若發生中斷，介面也要能標示這是未完成的回答，讓稍後查看對話的人知道當時發生了什麼。",
+            "升級前可用可控制的供應商替身測三種情境。先在產生任何輸出前回傳可重試錯誤，再讓下一次成功。接著讓相同錯誤持續到額度耗盡。最後則在回傳部分文字後中斷。每種情境都記錄供應商嘗試次數、請求耗時和瀏覽器畫面。最後一種可以檢驗應用程式如何呈現部分結果。也可確認日誌能把多次供應商呼叫串回同一次使用者操作，日後遇到重複紀錄時就能區分是重試、第二則訊息，還是誤觸造成的重複送出。",
+            "若團隊用告警追蹤失敗率，升級後也應確認分母。一筆失敗的供應商呼叫，經重試後仍可能對應一筆成功的使用者請求。供應商嘗試次數可用於掌握上游服務的穩定性，使用者請求結果則比較接近產品實際體驗。即使重試最後成功，使用者仍得多等一段時間，因此也可比較首段輸出延遲的高百分位，觀察少數慢請求是否變得更慢。",
+            "也可用實際操作驗證重試期間的取消流程。讓測試請求在第一次失敗後進入等待，在下一次嘗試前按下停止，觀察瀏覽器是否解除等待狀態，以及後端是否仍對供應商發出請求。接著從同一個對話送出新訊息，確認上一筆請求的延遲事件不會被誤認為新回答的一部分。若服務會保留訊息歷史，重新載入後也要核對取消、失敗和完成的回答是否各自顯示正確。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Railway · Railway Websites 公告 · 12 月 10 日",
+          "url": "https://railway.com/changelog/2026-12-11-railway-websites"
+        },
+        {
+          "label": "Railway · Websites 文件",
+          "url": "https://docs.railway.com/websites"
+        },
+        {
+          "label": "Vercel · AI SDK 7.1.5 版本說明 · 12 月 12 日",
+          "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.5"
+        }
+      ]
+    }
+  }
+}
