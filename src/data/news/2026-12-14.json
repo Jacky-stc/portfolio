@@ -1,0 +1,86 @@
+{
+  "slug": "github-copilot-decision-models-issue-artifacts",
+  "date": "2026-12-14",
+  "image": "/images/github-copilot-decision-models-issue-artifacts.svg",
+  "title": "GitHub Copilot previews decision models as issue artifacts reach general availability",
+  "summary": "Copilot adds structured answers for programmatic triage, while GitHub issues gain a place for plans, research, and HTML mockups.",
+  "tags": ["GitHub", "Copilot", "Issue Artifacts"],
+  "imageAlt": "A decision tree next to an issue card with an attached layout preview",
+  "imageCaption": "Original illustration of issue routing and attached artifacts.",
+  "sections": [
+    {
+      "heading": "Copilot adds a structured decision API",
+      "paragraphs": [
+        "GitHub announced decision models in public preview on December 12. The models answer yes-or-no, multiple-choice, and scoring questions with probabilities for the available answers. A Copilot SDK request can ask up to 32 questions against shared context through decisions.ask. The announcement also describes headless CLI use for boolean and multiple-choice decisions, with text or JSONL output. The preview is available across Copilot plans for programmatic use. GitHub keeps these models out of the interactive model picker.",
+        "An issue intake flow illustrates the difference between a structured question and an open-ended prompt. A frontend team could ask whether a report includes a browser version, then ask which component area it best matches. The two questions can use the same issue text. An application can store each answer under a known field, display it as a suggestion, and let a maintainer correct it. The same design can cover released features and experimental components if the questions define their categories clearly.",
+        "The probabilities are model outputs. Their usefulness as thresholds depends on observed behavior in the application. A team could replay resolved issues and compare the suggestions with labels assigned by maintainers. Include reports that span multiple components, older browser releases, and screenshots that come with little explanation. Measure which cases get accepted at each threshold and how often accepted answers need a correction. A small number of clear issues will tell you much less about a threshold than a set that includes the ambiguous cases people actually see.",
+        "The routing policy belongs to the application. For instance, an uncertain answer can leave the issue in the general queue alongside a short explanation of what information is missing. A failed API call can also leave the issue available for normal review. Test those two paths independently so the frontend can distinguish an unavailable suggestion from a deliberate decision by a reviewer. If a classification later changes, the interface can record both the original suggestion and the final confirmed label for evaluation.",
+        "Batching also changes the failure boundary. When several suggestions share a request, the application should know which answers correspond to which questions and what happens if the request fails. A timeout can leave every suggestion unavailable at once. Keep an issue identifier with the stored results and confirm that the issue has not changed before presenting a delayed suggestion as current. This matters when a reporter edits a title or adds reproduction steps while automation is still processing the issue."
+      ]
+    },
+    {
+      "heading": "GitHub issues can carry plans and HTML artifacts",
+      "paragraphs": [
+        "On December 10, GitHub made issue artifacts generally available. Teams can attach plans, links, research, and visual material directly to an issue. Artifacts can be opened full screen, and the GitHub Copilot app can create, edit, and view HTML artifacts. When a Copilot app session is working on an issue, artifacts it creates can be attached there automatically. GitHub also documents the gh issue artifact command for managing artifacts from the CLI.",
+        "For a frontend bug, an HTML artifact can show a proposed layout or a visual comparison involving two responsive breakpoints. Keeping that material next to the issue makes it easier to find after the conversation that produced it has moved on. A useful artifact states which revision and viewport it represents, what data was used, and which interaction still needs verifying. Someone reviewing it a week later can then connect the illustration to the actual code and reproduce the relevant behavior.",
+        "An issue can change while its artifact is still useful. A maintainable workflow gives the artifact a specific purpose, such as documenting the first reproduction or comparing proposed treatments of keyboard focus. When a new design supersedes an earlier mockup, note that in the issue and point reviewers to the current version. In a handoff, check that a colleague can open the same artifact and identify what was reviewed, what was approved, and which changes still belong in a pull request.",
+        "GitHub lists Free, Team, and Enterprise Cloud on GitHub.com as supported. It says Enterprise Server support is planned for version 3.25 and Enterprise Cloud with data residency is slated for early 2027. Teams that manage repositories across these environments can verify availability in their actual destination before adding the artifact to a required step in the review process. The issue description can still carry essential context where collaborators use different clients or need to find the information without opening a visual attachment.",
+        "For HTML mockups, check that reviewers can tell which details are illustrative. A sample can show a focus ring, a narrow layout, or an empty state, while the issue can link to an actual preview when one is available. A reviewer should be able to test the keyboard order in the real application and compare it with the intended behavior documented in the mockup.",
+        "A handoff can also test whether someone who did not participate in the original conversation can find the artifact, tell whether it is a proposal or an approved result, and locate the evidence from the actual deployment. Record the verified result on the issue so it can be found later."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub · Decision models in Copilot · December 12",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+    },
+    {
+      "label": "GitHub · Issue artifacts · December 10",
+      "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "GitHub Copilot 預覽決策模型，Issue artifacts 正式推出",
+      "summary": "Copilot 提供結構化答案以輔助自動分流，GitHub issue 可附上計畫、研究與 HTML 提案。",
+      "tags": ["GitHub", "Copilot", "Issue Artifacts"],
+      "imageAlt": "決策樹旁邊是一張附有版面預覽的 issue 卡片",
+      "imageCaption": "描繪 issue 分流與附加成果的原創插畫。",
+      "sections": [
+        {
+          "heading": "Copilot 開放結構化決策 API",
+          "paragraphs": [
+            "GitHub 在 12 月 12 日宣布決策模型進入公開預覽。這類模型可以回答是非題、選擇題與評分題，並為可用答案提供機率。Copilot SDK 可透過 decisions.ask，在同一份上下文上一次詢問最多 32 題。公告也列出 CLI 的非互動用法，可處理是非題和選擇題，輸出文字或 JSONL。各 Copilot 方案均可透過程式使用預覽功能，互動介面的模型選單則不會列出這些模型。",
+            "問題回報的分流流程可以說明結構化問題的用途。前端團隊可先問回報是否包含瀏覽器版本，再問它最接近哪一個元件區域，兩題共用同一份 issue 文字。應用程式可以把答案存到已知欄位，在介面上以建議呈現，並讓維護者更正。若團隊同時維護已發布功能及實驗性元件，可以在題目中明確交代分類依據，讓分流規則跟著專案狀況更新。",
+            "機率是模型的輸出，能否拿來當門檻，取決於模型在這個應用中的實際表現。團隊可以重跑已處理的 issue，把建議分類與維護者加上的標籤比較。樣本可包括涉及多個元件的問題、舊版瀏覽器，以及附上截圖但幾乎沒有描述的回報。記錄每個門檻下有多少案例會被採用，再看採用後有多少需要更正。只有少數清楚範例時，很難推估門檻對日常那些模糊案例的影響。",
+            "分流規則仍由應用程式定義。模型判定不明確時，可把 issue 留在一般佇列，並簡短標示缺少哪些資料。API 呼叫失敗時，也可以保留原本的人工審查流程。分開測這兩條路徑，有助於前端區分建議暫時無法取得，或審查者已經明確作出判斷。若之後有人調整分類，介面可以保留最初建議與最後確認的標籤，作為下次評估的資料。",
+            "批次詢問也會改變失敗的範圍。同一個請求帶有多個問題時，應用程式要知道各欄答案對應哪一題，以及整筆請求失敗後要顯示什麼。請求逾時可能讓整組建議都無法取得。可以在儲存結果時保留 issue 識別碼與讀取當下的版本，並在顯示延遲送達的建議前確認原文是否已改動。回報者可能在等待期間重寫標題或補上重現步驟，晚到的判斷應清楚標示是依哪一版內容產生的。",
+            "評估也可以從錯誤分類的後果著手。例如，把一般樣式問題交給另一組同事通常只會增加處理時間，漏掉讓使用者無法完成結帳的問題則可能造成更大的影響。可以先以模型提供的分類作為清單排序依據，讓維護者保留覆核權限。驗證時特別抽查高優先級和低信心的回報，並把人工調整的案例留給下一輪測試。這樣就能看出哪一類回報最容易被放錯位置，以及是否值得調整問題選項。"
+          ]
+        },
+        {
+          "heading": "GitHub issue 可附上計畫與 HTML 成果",
+          "paragraphs": [
+            "GitHub 在 12 月 10 日宣布 issue artifacts 正式推出。團隊可以把計畫、連結、研究資料及視覺內容直接附在 issue 上，並以全螢幕開啟。GitHub Copilot app 可建立、編輯及查看 HTML 成果。若 Copilot app 的工作階段正在處理某個 issue，該工作階段建立的成果可以自動附上。GitHub 也提供 gh issue artifact 指令，讓團隊從 CLI 管理這些成果。",
+            "以前端問題為例，HTML 成果可以呈現版面提案，或比較兩個響應式斷點下的畫面。把資料放在 issue 旁，日後即使原本的討論已經移往其他主題，接手的人仍能找到。成果可註明對應的版本、視窗尺寸、所用資料及尚待驗證的互動。隔一週才回來審查的人，也能把視覺資料和實際程式碼對上，並重現要看的行為。",
+            "issue 的狀況會改變，較早的成果有時仍具參考價值。可以讓每份成果都有明確用途，例如保存第一次重現的過程，或比較鍵盤焦點的幾個設計方案。新設計取代舊提案時，可在 issue 裡記下變更，讓審查者找得到目前版本。交接時可以請同事打開同一份成果，確認他能辨認哪些項目已審查、哪些已核准，以及哪些仍須透過拉取請求提交。",
+            "GitHub 列出的適用範圍為 GitHub.com 上的 Free、Team 與 Enterprise Cloud。官方預計在 Enterprise Server 3.25 支援，具資料落地選項的 Enterprise Cloud 則預計於 2027 年初支援。若團隊跨多種環境管理儲存庫，可以在把成果納入必要審查步驟之前，先確認實際使用的環境是否能開啟。重要背景仍可寫在 issue 描述裡，讓使用不同客戶端的協作者也能找到資訊。",
+            "HTML 提案也可以註明哪些細節只是示意。範例可以呈現焦點環、窄視窗版面或空白狀態。若有實際部署的預覽，issue 可另外附上連結，讓審查者用鍵盤走一遍真正的元件，確認順序和提案描述一致。若提案需要用假資料展示邊界情況，也可以標出哪些資料是手動加入的，讓工程師知道要從哪裡補測。",
+            "準備交接時，也可以從原始回報者和後續接手者的角度各走一次流程。先確認附件在 issue 首頁容易找到，再確認全螢幕顯示時，標題和說明足以交代這是設計提案、重現範例還是已核准的實作。若頁面另附錄影或圖片，簡短寫出重點和適用條件，可以讓無法開啟視覺內容的人仍能參與討論。最後在原 issue 留下實際驗證結果，後續搜尋時可以直接看出提案有沒有落實。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "GitHub · Copilot 決策模型 · 12 月 12 日",
+          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+        },
+        {
+          "label": "GitHub · Issue artifacts 正式推出 · 12 月 10 日",
+          "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/"
+        }
+      ]
+    }
+  }
+}
