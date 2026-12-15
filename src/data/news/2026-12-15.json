@@ -1,0 +1,87 @@
+{
+  "slug": "cloudflare-browser-run-webgl-deepseek-flash",
+  "date": "2026-12-15",
+  "image": "/images/cloudflare-browser-run-webgl-deepseek-flash.svg",
+  "title": "Cloudflare brings WebGL to Browser Run labs and updates DeepSeek Flash",
+  "summary": "Browser Run lab sessions can render WebGL in software, while Workers AI prepares to point the older DeepSeek Flash model ID to 1214.",
+  "tags": ["Cloudflare", "WebGL", "Workers AI", "DeepSeek"],
+  "imageAlt": "A browser canvas with a wireframe cube beside two linked model cards",
+  "imageCaption": "Original illustration of browser rendering and a model alias transition.",
+  "sections": [
+    {
+      "heading": "Browser Run brings WebGL to its experimental pool",
+      "paragraphs": [
+        "On December 14, Cloudflare announced WebGL and WebGL2 support in Browser Run lab sessions alongside its move to Chrome 159. The hosted browsers have no hardware GPU, so the lab renders through Chrome's SwiftShader software renderer. Standard sessions and Quick Actions stay on the stable configuration, where requesting a WebGL or WebGL2 context returns null. Cloudflare describes the lab pool as experimental and intended for testing. Its Chrome configuration can change.",
+        "This matters when screenshots are part of a frontend review. A product viewer may render its controls and headline even if the canvas never receives a graphics context. A screenshot that only checks the surrounding page can pass while the viewer itself is blank. In a lab test, verify that the application created a context, loaded the scene, and drew a frame before collecting the image. If it opens with an animation, choose a deterministic camera angle and capture after the same scene state each time.",
+        "A map provides a second test case. Use the same route in both browser pools and record what the visitor sees when WebGL is unavailable. If the application has a static image or a list view, verify that it appears after the context check fails and that the main controls remain usable. A lab screenshot can cover what the WebGL layer looks like. The standard session can cover whether the fallback communicates enough information to finish the task.",
+        "Treat performance as a separate measurement. Complex scenes take longer in a software renderer, and a long frame on the lab pool says little about the same scene on a typical GPU. Use the hosted test to detect missing assets, blank canvases, and fallback regressions. Measure frame pacing and interaction on target hardware, including a device near the bottom of the supported range. When a screenshot fails, report the browser pool and renderer alongside the image so another engineer can reproduce the right conditions.",
+        "When testing a graphics-heavy component, record whether the frame includes the expected texture as well as the expected geometry. A context can exist even when a texture request fails. Put that assertion ahead of screenshot comparison so the failure points to the layer that needs investigation. The same setup can distinguish a viewer that failed to initialize from one that rendered successfully but changed appearance after an application update."
+      ]
+    },
+    {
+      "heading": "Workers AI prepares an automatic DeepSeek model alias",
+      "paragraphs": [
+        "Cloudflare also added DeepSeek V4.1 Flash 1214 to Workers AI on December 14. The model accepts text and images and supports function calling, including parallel calls. Cloudflare says reasoning defaults to high and can be configured. It also reports higher scores than 1017 on several benchmarks, unchanged published prices, and access through Workers Paid or prepaid AI Gateway credits. Results on an application's own workloads still need to be measured.",
+        "The date to track for an existing integration is December 28. Cloudflare says requests to the older 1017 model identifier will then be served by 1214. An unchanged identifier in application code will therefore coexist with a change in the model behind it. Teams can use the period before the alias switches to compare the two model IDs on the same inputs. Capture the configuration and the time of the run alongside the outputs, especially if an evaluation is repeated after the transition.",
+        "For an image-assisted support flow, compare cases with a screenshot, cases that supply only text, and cases where evidence is too sparse to assign a category. Check whether the model follows the response schema, identifies the right evidence, and asks for clarification when it needs more information. Include examples with multiple plausible categories. An aggregate pass rate can look steady even when one type of report becomes consistently harder to route, so inspect results by case type before relying on the update.",
+        "For function calls, record when independent reads start and when the model receives their results. If a second call depends on information returned by the first, verify that the integration respects that dependency. Test one slow service and one unavailable service so reviewers can see how partial results are represented. Compare end-to-end time and output length with the older model under the same reasoning setting. Equivalent per-token rates can still produce different request costs if the two versions consume different numbers of tokens.",
+        "A release check can run these cases with fixed fixtures and compare user-visible failure modes. Keep a small sample from real usage, with sensitive details removed, beside the synthetic cases. If an output changes, decide whether a caller would need to adapt and whether the change affects a strict downstream parser. After the scheduled date, run the same smoke test through the old identifier to validate the path that deployed clients actually use.",
+        "For a gradual rollout before the alias change, compare a small set of evaluation requests first and retain the original output when logging a disagreement. A reviewer can then distinguish cosmetic phrasing changes from failures that affect tool arguments or the structured response. Revisit the same cases after the change to confirm the behavior of clients using the old identifier.",
+        "If latency moves after the alias change, compare time spent generating with time spent waiting on tools and application code. The aggregate can hide which part changed. Also check whether the progress shown in the frontend corresponds to the work the backend is actually doing."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Cloudflare · Browser Run lab sessions · December 14",
+      "url": "https://developers.cloudflare.com/browser-run/features/lab/"
+    },
+    {
+      "label": "Cloudflare · DeepSeek V4.1 Flash 1214 on Workers AI · December 14",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Cloudflare 在 Browser Run 實驗環境支援 WebGL，並更新 DeepSeek Flash",
+      "summary": "Browser Run 實驗環境可用軟體渲染 WebGL，Workers AI 則預計把舊版 DeepSeek Flash 識別碼指向 1214。",
+      "tags": ["Cloudflare", "WebGL", "Workers AI", "DeepSeek"],
+      "imageAlt": "顯示線框立方體的瀏覽器畫布，旁邊是兩張相連的模型卡片",
+      "imageCaption": "描繪瀏覽器渲染與模型別名切換的原創插畫。",
+      "sections": [
+        {
+          "heading": "Browser Run 實驗環境可渲染 WebGL",
+          "paragraphs": [
+            "Cloudflare 在 12 月 14 日宣布 Browser Run 採用 Chrome 159，並在實驗工作階段支援 WebGL 與 WebGL2。託管瀏覽器沒有硬體 GPU，因此實驗環境透過 Chrome 的 SwiftShader 軟體渲染。標準工作階段與 Quick Actions 沿用穩定設定，在這兩種環境請求 WebGL 或 WebGL2 context 會得到 null。Cloudflare 將實驗集區定位為測試用途，瀏覽器設定可能隨時調整。",
+            "若前端審查仰賴截圖，這項差異就很重要。商品檢視器即使沒取得圖形 context，標題與操作按鈕仍可能照常顯示。截圖若只驗證畫布周圍的頁面，可能在畫布空白的情況下通過。實驗環境的測試可以等到應用程式建立 context、載入場景並繪製一幀，再擷取影像。如果頁面開啟時會播放動畫，則可固定攝影機角度，並在每次到達同一個場景狀態後截圖。",
+            "地圖頁是另一個測試案例。可以在兩個瀏覽器集區載入同一條路由，記下 WebGL 不可用時，使用者會看到什麼。若應用程式有靜態圖或列表，確認 context 檢查失敗後備援畫面會出現，主要控制項也能繼續操作。實驗環境可擷取 WebGL 圖層的畫面。標準工作階段則可以驗證備援是否提供足夠資訊，讓使用者完成原本的操作。",
+            "效能需要另外量測。複雜場景在軟體渲染器上耗時較長，實驗環境出現長影格，對一般 GPU 上的表現只提供有限線索。託管測試適合擷取資產缺失、畫布空白及備援退化。影格間隔與互動延遲則可在目標硬體量測，包括接近支援下限的裝置。如果截圖驗證失敗，可把瀏覽器集區與渲染器一併記錄，讓其他工程師在對應條件下重現。",
+            "測試圖形元件時，可在確認幾何形狀之外，也檢查影格是否包含預期的材質。即使已取得 context，圖片下載仍可能失敗。把這項檢查放在截圖比對前，可讓失敗訊息直接指出該查的環節。同一組測試也可以區分檢視器初始化失敗，或是已經正常渲染，但應用程式改版後外觀發生變化。若測試使用固定資料，記下材質檔案的版本，日後改用不同瀏覽器或渲染器再跑，才能避開素材差異造成的誤判。"
+          ]
+        },
+        {
+          "heading": "Workers AI 將自動切換 DeepSeek 模型別名",
+          "paragraphs": [
+            "Cloudflare 也在 12 月 14 日把 DeepSeek V4.1 Flash 1214 上架 Workers AI。模型可同時接收文字與圖片，並支援函式呼叫，包括平行呼叫。Cloudflare 表示預設推理強度為 high，可以依需求設定。官方也指出，新版在多項基準測試高於 1017，公告價格維持相同，可透過 Workers Paid 方案或預付 AI Gateway 點數使用。個別應用的實際表現仍須以自己的資料驗證。",
+            "既有整合要留意 12 月 28 日。依 Cloudflare 說明，從那天起，呼叫舊 1017 模型識別碼的請求會由 1214 處理。應用程式碼看起來沒有變，背後提供服務的模型卻會更換。團隊可在別名切換前，使用相同輸入分別呼叫兩個模型。保存輸出時一起記下設定與執行時間，日後在切換後重跑評估，才能知道當時的結果來自哪個階段。",
+            "以使用圖片輔助分類的客服流程為例，可比較附截圖的案例、只有文字的案例，以及證據太少而難以分類的案例。逐項確認模型有沒有遵循回應格式、找對證據，以及需要資料時能否提出清楚的追問。也可以加入同時符合兩種分類的回報。即使整體通過率接近，某一類回報仍可能明顯更難分到正確位置，因此宜按案例類型查看差異。",
+            "函式呼叫則可記錄獨立讀取何時開始，以及模型何時拿到結果。第二個呼叫若需要第一個回傳的資料，應驗證整合是否維持正確的先後關係。也可模擬一個服務變慢、另一個服務無法使用，確認介面如何呈現已取得的部分結果。用相同推理設定比較兩版的端到端時間與輸出長度。即使每個 token 單價相同，兩版使用的 token 數不同時，每筆請求成本仍可能改變。",
+            "發布前可將這幾組案例做成固定測試資料，比較使用者實際會看到的失敗狀態。在合成案例之外，也可保留一小批刪除敏感資訊的真實樣本。若輸出改變，檢查呼叫端是否需要配合調整，以及下游若有嚴格的解析規則，會不會因欄位內容改變而拒絕回應。到了預定切換日期之後，再透過舊識別碼重跑基本案例，驗證已部署客戶端實際使用的路徑。",
+            "如果在別名切換前先逐步試用，可以從一小批評估請求開始。遇到兩版答案不一致時，可保留原始輸出供審查，以區分單純的措辭差異，或會影響工具參數與結構化回應的改變。切換後再看同樣的案例，確認仍使用舊識別碼的客戶端是否得到預期結果。若其中一種輸入在兩版得到不同的路由，也能請熟悉分類規則的同事核對依據。",
+            "比較結果最好能追溯到實際請求。例如，測試時把模型識別碼、推理設定和輸入資料版本寫進紀錄，並保留各工具的執行順序。如果有一批回報在切換後耗時變長，可以先檢查時間花在模型生成、工具回傳，還是應用程式等待下一個步驟。這樣就不必只從整體平均猜測延遲來自哪裡。前端若會顯示處理進度，也能順便驗證使用者等待期間看到的狀態，是否和後端實際進度相符。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cloudflare · Browser Run 實驗工作階段 · 12 月 14 日",
+          "url": "https://developers.cloudflare.com/browser-run/features/lab/"
+        },
+        {
+          "label": "Cloudflare · Workers AI 上架 DeepSeek V4.1 Flash 1214 · 12 月 14 日",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/"
+        }
+      ]
+    }
+  }
+}
