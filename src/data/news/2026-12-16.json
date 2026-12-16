@@ -1,0 +1,95 @@
+{
+  "slug": "nextjs-december-security-vercel-python-315",
+  "date": "2026-12-16",
+  "image": "/images/nextjs-december-security-vercel-python-315.svg",
+  "title": "Next.js ships December security fixes and Vercel adds Python 3.15",
+  "summary": "Next.js maintainers publish security patches, and Vercel lets projects opt in to Python 3.15 for builds and Functions.",
+  "tags": ["Next.js", "Vercel", "Python", "Deployment"],
+  "imageAlt": "A shield on a browser window beside a terminal running Python",
+  "imageCaption": "Original illustration of a framework patch and a runtime update.",
+  "sections": [
+    {
+      "heading": "Next.js releases December security patches",
+      "paragraphs": [
+        "The Next.js maintainers published version 16.5.2 on December 15. The release notes list security fixes across the App Router, request handling, image optimization, and build tooling. A patched 15.5.31 release is also listed for teams on the 15.5 line. Check the advisories for the affected range and the fixed version for each app before choosing an upgrade. A repository can contain several Next.js apps, each with its own resolved dependency and deployment schedule.",
+        "Start with the running applications. Compare the lockfile resolved by CI with the build revision shown in the deployment system. A workspace declaration can look current while an application still runs an older artifact. Include production and long-lived previews if both accept traffic. For deployments that package a standalone server, capture the built image or artifact identifier when recording the upgrade. It gives the on-call team a way to check what was promoted without guessing from the contents of a branch.",
+        "After the update, exercise ordinary paths that use the affected framework features. For example, sign in and submit an expected form, navigate between public and protected pages, and load the image variants your site uses. Confirm that routes meant to stream still deliver a complete response and that telemetry captures errors with the correct route names. These checks help catch regressions in application behavior while the patched package is deployed. Review the maintainer advisories for additional actions that apply to your hosting mode and configuration.",
+        "For teams that roll out gradually, compare the error rate of the new build with the prior one while matching the traffic mix as closely as possible. A new preview with little traffic can miss issues seen by a busy production route. Identify which checks come from synthetic requests and which come from ordinary use, then record the verified deployment revision. Keep this record with the patch decision so a later rebuild can be checked against the same requirement.",
+        "In a monorepo, also check that each deployment resolves the updated package from its own workspace. Two apps can share UI components while using different framework versions. Put the resolved version beside each deployment name in the rollout notes, then verify the production artifact instead of treating a merged dependency update as evidence that every environment was rebuilt."
+      ]
+    },
+    {
+      "heading": "Vercel adds Python 3.15 for builds and Functions",
+      "paragraphs": [
+        "On December 15, Vercel added Python 3.15 support for builds and Functions. Projects retain their configured runtime, with Python 3.12 remaining the default when no version is set. To opt in, set requires-python in pyproject.toml to the 3.15 series and redeploy. Vercel also offers a Python 3.15 managed image for Sandbox. Check the Functions runtime and Sandbox image independently if an application uses both.",
+        "The release highlights lazy imports, explicit cancellation of an asyncio task group, and faster standard-library Base64 operations. For a Python function that imports a large dependency used by only one route, a lazy import can defer the load until that route uses it. That can shift work from startup into the first request that touches the dependency. Measure startup and the first use separately so one improvement does not conceal a delay elsewhere.",
+        "A preview deployment can expose dependency constraints before the upgrade reaches production. Install from the same lockfile intended for release and check packages that load native extensions. Then run the routes that actually import those packages. Also test any background work that uses task groups. If the function cancels remaining requests after receiving a satisfactory result, verify that cleanup runs and that logs distinguish expected cancellation from an upstream failure.",
+        "On an app with a frontend and a Python API, compare response times with realistic payloads and distinguish server processing from the network transfer seen in the browser. A faster encoding step only changes one part of the request. Keep the runtime version in the experiment record so results from a local environment, a preview function, and a managed sandbox can be compared without assuming they use an identical interpreter.",
+        "For Python workloads with several simultaneous upstream calls, test the path where the fastest result is unusable. A task group can still help manage the calls, but the application needs a clear definition of an acceptable result. Exercise the timeout path, the success path, and the path in which all services return errors. Compare the final HTTP response and the time taken in each case.",
+        "Teams that use generated artifacts can also compare dependency installation and build output before and after the runtime change. A successful install may still choose a different package build. Record the resolved dependencies and check representative routes with data that reaches the native code. This helps pinpoint a change if an upgrade behaves differently after deployment.",
+        "Separate the first request on a fresh runtime from repeated requests served by a warm one. The comparison is especially relevant if a route is called only occasionally. Use the same payload and record the runtime version, whether it was warm, and the output of the route. A first request that shifts work from startup into the request handler can feel just as slow to a visitor, even if the function reports a faster startup. The measurement should reflect the wait that a user actually sees."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Next.js · v16.5.2 release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2"
+    },
+    {
+      "label": "Next.js · v15.5.31 release",
+      "url": "https://github.com/vercel/next.js/releases/tag/v15.5.31"
+    },
+    {
+      "label": "Vercel · Python 3.15 · December 15",
+      "url": "https://vercel.com/changelog/python-3-15-is-now-available-on-vercel"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Next.js 發布 12 月安全修補，Vercel 加入 Python 3.15",
+      "summary": "Next.js 維護團隊發布安全修補，Vercel 則開放專案在建置與 Functions 選用 Python 3.15。",
+      "tags": ["Next.js", "Vercel", "Python", "Deployment"],
+      "imageAlt": "瀏覽器視窗上的盾牌，旁邊是執行 Python 的終端機",
+      "imageCaption": "描繪框架修補與執行環境更新的原創插畫。",
+      "sections": [
+        {
+          "heading": "Next.js 發布 12 月安全修補",
+          "paragraphs": [
+            "Next.js 維護團隊在 12 月 15 日發布 16.5.2。版本說明列出 App Router、請求處理、圖片最佳化及建置工具的安全修補。仍在 15.5 系列的團隊也可看到 15.5.31 修補版。安排升級前，應逐一核對各應用程式實際使用的版本、公告列出的受影響範圍，以及對應的修正版。同一個儲存庫可能有多個 Next.js 應用程式，各自有不同的依賴解析結果與部署週期。",
+            "可以先從實際運作中的應用程式盤點。比對 CI 解析的鎖定檔與部署系統顯示的建置版本。工作區宣告看起來已更新時，某個環境仍可能執行較早的產物。若正式站與長期預覽站都會接收流量，兩者都要納入。若部署會封裝獨立伺服器，記錄升級時也可以保存映像或產物識別碼。值班工程師就能直接查到當時晉升的是哪個版本。",
+            "升級後可先重跑會用到相關框架功能的正常流程。例如登入後送出一般表單，在公開與受保護頁面間導覽，再載入網站會用到的圖片尺寸。確認應以串流回應的路由仍能完整回傳，遙測記錄也能把錯誤對應到正確路由。這些檢查可以在部署修補版時捕捉應用程式行為退化。若特定託管方式或設定另有處置要求，應以維護團隊針對各問題的公告為準。",
+            "採用分階段發布時，可以在流量組成盡量接近的條件下，比較新舊建置的錯誤率。流量少的預覽站，可能看不到繁忙正式路由才會遇到的問題。確認哪些檢查來自合成請求，哪些來自日常使用，再記下已查驗的部署版本。把紀錄留在修補決策旁邊，日後重新建置或調整發布流程時，仍能用同樣標準確認部署內容。",
+            "若使用 monorepo，也可以確認每個部署確實從自己的工作區解析到更新後的套件。兩個應用程式可能共用介面元件，卻採用不同的框架版本。把解析出的版本列在各部署名稱旁邊，再核對實際上線的產物。合併依賴更新只說明程式碼已經變更，正式環境何時重新建置仍要從部署紀錄確認。若同一團隊負責多個站點，可把預覽、正式及其他可公開存取的環境分別標記。"
+          ]
+        },
+        {
+          "heading": "Vercel 建置與 Functions 可選用 Python 3.15",
+          "paragraphs": [
+            "Vercel 在 12 月 15 日宣布建置與 Functions 可使用 Python 3.15。已有設定的專案沿用原版本，未指定時仍以 Python 3.12 為預設。若要採用新版，可在 pyproject.toml 的 requires-python 指定 3.15 系列，再重新部署。Vercel Sandbox 也有 Python 3.15 受管理映像。同時使用 Functions 與 Sandbox 的應用程式，可以分別查驗兩邊實際使用的版本。",
+            "官方列出的更新包括延遲匯入、明確取消 asyncio 工作群組，以及標準函式庫更快的 Base64 操作。若 Python 函式匯入了一個只有其中一條路由會用到的大型依賴，延遲匯入可將載入推遲到該路由第一次使用時。這也可能把原本的啟動成本移到第一次碰到該依賴的請求。可分別量測啟動與首次使用，確認效能差異實際出現在哪一段。",
+            "預覽部署可以在升級進入正式環境前，先找出依賴限制。用預定發布的鎖定檔安裝套件，檢查會載入原生擴充的依賴，再執行真正會匯入這些依賴的路由。使用工作群組的背景作業也值得測試。如果函式在取得足夠結果後取消其餘請求，確認資源確實清理，並讓日誌能區分預期的取消與上游服務故障。",
+            "前端搭配 Python API 的應用程式，可以拿接近實際大小的資料比較回應時間，並把伺服器處理與瀏覽器看到的網路傳輸分開量測。編碼速度改善只影響請求的一部分。測試紀錄可保留執行環境的 Python 版本，日後比較本機、預覽函式及受管理沙箱時，就能確認差異是否可能與直譯器版本有關。",
+            "若 Python 工作會同時呼叫多個上游服務，也可測試最先回來的結果無法使用的情況。工作群組能管理呼叫的生命週期，應用程式仍要明確定義哪些回傳值值得採用。可分別演練逾時、成功及所有服務都失敗，核對最後回傳給瀏覽器的 HTTP 狀態與耗時。如果頁面會在等待期間顯示骨架或進度，這三種結果也能用來確認提示是否正確更新。",
+            "團隊若依賴建置產物，可另外比較執行環境變更前後的依賴安裝與建置輸出。安裝成功時，仍可能選到同一套件的不同建置版本。留下解析後的依賴清單，再用確實會走到原生程式碼的代表性資料測試。若改版後只有某一種輸入出錯，這些紀錄能幫忙追查差異。",
+            "還可以比較第一筆與後續請求，確認延遲匯入的影響在兩種情境各有多大。若團隊的頁面只有少量使用者會觸發特定功能，第一次呼叫的時間可能更貼近實際體驗。測試時應用同一份請求資料，記錄不同執行環境、啟動狀態與結果，才能把應用程式改動造成的時間差與整體環境的波動區分開來。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Next.js · v16.5.2 版本說明",
+          "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2"
+        },
+        {
+          "label": "Next.js · v15.5.31 版本說明",
+          "url": "https://github.com/vercel/next.js/releases/tag/v15.5.31"
+        },
+        {
+          "label": "Vercel · Python 3.15 · 12 月 15 日",
+          "url": "https://vercel.com/changelog/python-3-15-is-now-available-on-vercel"
+        }
+      ]
+    }
+  }
+}
