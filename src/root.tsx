@@ -39,7 +39,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png"
+          href="/apple-touch-icon.png?v=2"
         />
         <meta
           name="apple-mobile-web-app-title"
