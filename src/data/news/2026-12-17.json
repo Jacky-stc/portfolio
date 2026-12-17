@@ -1,0 +1,84 @@
+{
+  "slug": "vercel-harnessagent-v2-raven-1",
+  "date": "2026-12-17",
+  "image": "/images/vercel-harnessagent-v2-raven-1.svg",
+  "title": "Vercel adds durable HarnessAgent runs and brings Raven 1 to AI Gateway",
+  "summary": "HarnessAgent v2 can recover runs with a durable backend. Raven 1 evaluates agent histories and can point reviewers to supporting evidence.",
+  "tags": ["Vercel", "AI SDK", "HarnessAgent", "Raven 1"],
+  "imageAlt": "A resumed task timeline beside an evidence panel",
+  "imageCaption": "Original illustration of run recovery and trace review.",
+  "sections": [
+    {
+      "heading": "HarnessAgent v2 keeps sessions available across processes",
+      "paragraphs": [
+        "On December 16, Vercel released HarnessAgent v2 for the AI SDK. Runs can recover from crashes and transient errors when a stable agent ID is paired with a durable World backend. Vercel and Postgres are among the storage implementations listed in the announcement. Durability needs to be enabled by the application. The release also includes adapters for Claude Code, Codex, fx, OpenCode, and Pi, plus an AI SDK harness built on ToolLoopAgent.",
+        "Vercel recommends updating the harness package and its adapter together. Existing sessions from v1 adapters are incompatible with the corresponding v2 adapters. Track which version owns a session while rolling out the upgrade. An application can continue to show historical output even if its new run button opens a fresh v2 session. If a task link is attached to an issue or a deployment report, check that the link can still explain the status of the work to a teammate who opens it later.",
+        "A browser can reconnect to work that started in a different process. For example, a user may ask for a read-only review of a component library, close the tab, and return once a preview is ready. With a shared durable backend, the SDK exposes operations to queue a prompt, send a mid-turn instruction, and cancel a turn. The application can store the session identity with the review and read its current status on return. Give intermediate results a visible status so a preview can be useful while the review is still incomplete.",
+        "Test changes in state at the edge of a process failure. Start a review in a test project, interrupt the worker after the first result, and check what the next process recovers. In another case, send a cancellation request as the job finishes and confirm the reported outcome after refreshing. If an integration writes to another system, verify there whether the write completed before repeating it. The ability to continue a session does not establish the outcome of an external operation. Recording that outcome separately makes a retry easier to reason about."
+      ]
+    },
+    {
+      "heading": "Raven 1 can point reviewers to evidence in an agent run",
+      "paragraphs": [
+        "Vercel also added LangChain's Raven 1 to AI Gateway on December 16 and announced free access through December 31. The model evaluates an agent trajectory, which is the record of messages, tool calls, and results. Vercel lists a five-million-token context window. The API can return probabilities for boolean, multiple-choice, and scoring questions. An answer may include references to evidence within the submitted history, giving reviewers a direct way to inspect the supporting messages or tool activity.",
+        "A full run can show why an apparently successful final answer deserves a closer look. A coding agent might say that a component passed review when a tool response only shows that the build completed. Ask separately whether the relevant interaction was checked and whether the tool result supports the conclusion. A highlighted message about the component is useful only if it bears on the question. A reviewer can open it alongside the surrounding history and confirm that the evidence actually supports the decision.",
+        "In a review interface, put the question and its answer near the referenced action. Keep a stable reference to the relevant message so the evidence link remains useful when a long log loads more history. If the record lacks an expected result, mark the evaluation unresolved and give the reviewer a way to attach the missing evidence. Decide which messages and tool results are relevant before submitting a trace. Capacity to accept a longer history gives teams room to include necessary context and still leaves them responsible for what they send.",
+        "Check the scores against a set of decisions that the team has already reviewed. Include ordinary successes, timeouts, incomplete logs, and runs with contradictory results. Measure how many true failures go unflagged and how many extra reviews the suggested threshold would trigger. Record the wording of each evaluation question as part of the test. If its wording changes, the next comparison can then show whether an apparent improvement came from a better question or a different model result.",
+        "Also measure latency at the length of traces the application actually generates. A large review can be delayed by gathering its tool results before inference even starts. Separate that collection time from evaluation time when comparing runs. For a UI that reviews many completed jobs, show which cases are awaiting evidence, which are ready to review, and when an updated decision supersedes an earlier one. That gives users a concrete reason to return to a run.",
+        "An evaluation system also needs a clear response when an evidence reference no longer resolves. Old runs may have different log formats or missing records. Keep the original evaluation visible with a link to the source run, then label the evidence as unavailable. Reviewers can still see what was assessed and decide whether a fresh evaluation is possible."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Vercel · HarnessAgent v2 · December 16",
+      "url": "https://vercel.com/changelog/harnessagent-v2-durable-execution"
+    },
+    {
+      "label": "Vercel · Raven 1 · December 16",
+      "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Vercel 讓 HarnessAgent 可接續執行，AI Gateway 上架 Raven 1",
+      "summary": "HarnessAgent v2 可透過持久化後端恢復任務。Raven 1 可評估代理執行紀錄並指出證據位置。",
+      "tags": ["Vercel", "AI SDK", "HarnessAgent", "Raven 1"],
+      "imageAlt": "接續執行的任務時間軸與證據面板",
+      "imageCaption": "描繪任務恢復與執行紀錄審查的原創插畫。",
+      "sections": [
+        {
+          "heading": "HarnessAgent v2 讓工作階段可跨程序接續",
+          "paragraphs": [
+            "Vercel 在 12 月 16 日發布 AI SDK 的 HarnessAgent v2。設定穩定的代理識別碼，並接上實作 World 介面的持久化後端後，工作可在程序當機或暫時性錯誤後恢復。公告列出 Vercel 和 Postgres 等後端實作，應用程式需要自行啟用持久化。新版提供 Claude Code、Codex、fx、OpenCode 與 Pi 的轉接器，也加入以 AI SDK ToolLoopAgent 為基礎的執行介面。",
+            "Vercel 建議同步更新執行套件和轉接器。由 v1 轉接器開啟的工作階段與對應的 v2 實作不相容。分階段升級時，可以記下各工作階段由哪一版負責。讓新任務建立新的工作階段，並保留查看舊結果的入口。若 issue 或部署報告已附上任務連結，可請沒有參與原始對話的同事打開連結，確認能看出任務當時做到哪裡，以及最後交付了什麼。",
+            "瀏覽器可以重新連到由其他程序接續的工作。例如，使用者可能先啟動元件庫的唯讀審查，關閉分頁，等到預覽就緒後再回來。共用持久化後端時，SDK 可將提示排入佇列、在執行中接收補充指示，或取消回合。應用程式可以把工作階段識別碼和審查項目一起保存，使用者回來時再讀取即時狀態。畫面上的中間結果也應標明進度，以免有人看到一份預覽就以為整項審查已完成。",
+            "驗證時可先在測試專案啟動審查，在收到第一份結果後中斷工作程序，再檢查下一個程序能恢復哪些內容。另一種情境是工作快完成時送出取消指令，再重新整理確認最後狀態。若整合還會寫入外部服務，重試前可先從該服務的紀錄確認寫入是否已完成。代理工作階段能接續，和特定外部操作是否成功，是兩件各自需要查證的事。也可記下介面有沒有收到重複事件，避免同一份結果重複出現在列表。",
+            "部署時也可為進度更新設定明確的來源。畫面上的排隊、執行、完成與已取消狀態，應能追溯到後端保存的工作狀態。若重新連線時只收到較舊的事件，介面可以再查一次目前狀態。測試時可在任務進行中同時開啟兩個分頁，確認一邊送出的取消或補充指示，能在兩邊得到一致的呈現。若狀態無法立刻取得，可保留上一個已確認的結果，並告知使用者正在重新整理。"
+          ]
+        },
+        {
+          "heading": "Raven 1 可指出代理執行紀錄中的證據",
+          "paragraphs": [
+            "Vercel 同樣在 12 月 16 日宣布，AI Gateway 已上架 LangChain 的 Raven 1，並可免費使用至 12 月 31 日。模型可針對代理執行紀錄進行評估，輸入可以包含訊息、工具呼叫與回傳結果。Vercel 列出的上下文視窗為五百萬 token。模型可回傳是非題、選擇題或評分題的機率，答案也可能附上證據位置，讓審查者回到原本的訊息或工具紀錄。",
+            "只看最後一則回覆，有時很難辨認某個檢查究竟做了沒有。例如，程式開發代理可能說元件已通過審查，但工具紀錄只證明建置完成。評估可以分開問目標互動有沒有被測試，以及結果是否支持通過的結論。模型標出的訊息即使提到同一個元件，也未必回答目前的問題。審查者可以打開附近的紀錄，確認當時檢查的實際範圍和輸出內容。",
+            "在審查介面，可以把問題、判定與相關操作放在一起。讓證據連結指向穩定的訊息識別碼，長紀錄分批載入後仍找得到原本位置。如果少了一份測試結果，審查者可暫時把評估標成待確認，再補上遺漏的紀錄。送出完整執行過程前也可以先盤點問題需要哪些內容。上下文視窗較大時，團隊能保留更多背景，也需要知道哪些無關的工具輸出跟著送出。",
+            "若打算用分數決定是否要額外審查，可以先拿團隊已經判過的案例比較。除了正常成功的工作，也納入逾時、紀錄不完整，以及不同工具回傳互相矛盾的結果。測量每個門檻漏掉幾個真正失敗的案例，又多產生幾筆人工覆核。將評估問題的文字版本跟結果一起保存，之後重跑時才能追溯差異是不是來自題目變動。",
+            "效能也適合用平常真的會產生的紀錄來量測。一次長審查可能在推理開始前，就花了不少時間收集工具結果。比較延遲時，可分開記錄資料收集和模型評估所花的時間。如果介面一次顯示多項已完成任務，可讓使用者看出哪些還缺證據、哪些可以開始審查，以及哪一筆更新判定已取代先前結果。使用者回到清單時，也就能知道哪些案件值得再點開。",
+            "也可以測試證據連結無法開啟的情況。較早的任務可能採用不同格式，或只能讀到部分紀錄。此時可以保留評估結果與原始任務連結，同時標明哪段證據無法取得。審查者仍可理解當初評估的是什麼，再判斷是否有足夠資料重跑。若工作階段的事件順序在重新連線後可能改變，可在測試中先記下引用的訊息，再比對重新整理後打開的段落。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vercel · HarnessAgent v2 · 12 月 16 日",
+          "url": "https://vercel.com/changelog/harnessagent-v2-durable-execution"
+        },
+        {
+          "label": "Vercel · Raven 1 · 12 月 16 日",
+          "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
+        }
+      ]
+    }
+  }
+}

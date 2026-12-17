@@ -40,6 +40,7 @@ import article20261213 from './2026-12-13.json' with { type: 'json' }
 import article20261214 from './2026-12-14.json' with { type: 'json' }
 import article20261215 from './2026-12-15.json' with { type: 'json' }
 import article20261216 from './2026-12-16.json' with { type: 'json' }
+import article20261217 from './2026-12-17.json' with { type: 'json' }
 import type { NewsArticle } from '../techNews'
 
 export const newsArticles: NewsArticle[] = [
@@ -84,4 +85,5 @@ export const newsArticles: NewsArticle[] = [
   article20261214,
   article20261215,
   article20261216,
+  article20261217,
 ]
