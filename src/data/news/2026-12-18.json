@@ -1,0 +1,107 @@
+{
+  "slug": "cloudflare-agent-tracing-otlp",
+  "date": "2026-12-18",
+  "image": "/images/cloudflare-agent-tracing-otlp.svg",
+  "title": "Cloudflare changes how Workers agents report traces",
+  "summary": "Cloudflare now links model and tool calls across restarts. Teams migrating from Workers traces need an OTLP binding and a decision on what to record.",
+  "tags": ["Cloudflare", "Agents", "Workers", "OTLP"],
+  "imageAlt": "Two model calls surround a retried tool call on a timeline",
+  "imageCaption": "A single run spans two attempts to reach a tool.",
+  "sections": [
+    {
+      "heading": "Why an agent can disappear from the dashboard",
+      "paragraphs": [
+        "A support assistant still answers questions, its Worker still serves requests, yet new conversations have stopped appearing in the Agents dashboard. For teams that relied on Workers traces alone, Cloudflare describes exactly this migration issue in its December 17, 2026 announcement. The company has changed how agents send tracing data. This December 18 edition looks at what that means for a team trying to explain a slow reply.",
+        "Cloudflare now groups the steps of a Pi or Flue run into one trace, even when the work stretches across invocations or resumes after a restart. A trace gives the run an identity. Each operation within it occupies a timed interval called a span. Nesting those intervals shows which model call or tool execution belongs to which part of the job. That relationship gets hard to reconstruct from a list of requests once several customers start similar jobs at the same time.",
+        "Consider a shopper asking when two packages will arrive. The assistant might consult a model to interpret the question, look up both shipments and ask the model to write a short answer. One carrier might time out and require a second attempt. The shopper sees one pause. An engineer looking only at the final successful request could easily miss the first attempt and the wait before the retry."
+      ]
+    },
+    {
+      "heading": "Reading the gaps in a shipping lookup",
+      "paragraphs": [
+        "The Agents dashboard offers two ways into that investigation. With content available, session replay lets a reviewer follow the conversation and inspect what the tools returned. The waterfall lays out the timing. Start with the latter if the complaint is about speed. Find the first model call, follow the shipment lookups and check when the final generation began. Look for gaps as well as long bars.",
+        "Suppose the two carrier requests start together and take two and five seconds respectively. Their combined contribution to elapsed time is five seconds. Adding the durations would suggest seven. If the slower request then needs a retry, measure the interval between its end and the next attempt separately. A delay there could be intentional backoff. Check the retry policy before attributing those seconds to the carrier.",
+        "With Workers traces enabled too, Cloudflare can show underlying operations such as a D1 query or an outbound fetch alongside agent activity. That gives the team a way to investigate a slow tool further. If a database query finishes quickly but the containing tool stays open, examine what happens after the query. Avoid counting the query twice when reporting the total.",
+        "The browser has its own clock. A frontend team can record the time from submit to the first visible text and from there to the complete answer. Compare those intervals with the same test run in the dashboard. If the server finishes promptly while the page stays blank, inspect stream buffering and rendering with browser developer tools. An agent trace alone cannot tell when a shopper actually saw the answer."
+      ]
+    },
+    {
+      "heading": "What the exporter sends by default",
+      "paragraphs": [
+        "There is a privacy decision to make before reconnecting production traffic. Cloudflare says the default recording includes instructions, prompts, generated replies, tool definitions, arguments, results and errors. In the shipping example, the assistant might display only a delivery date while the carrier response includes a street address. Reviewing a screenshot of the chat would miss that exposure.",
+        "For a first deployment, try content: false in the harness to collect metadata only. Run a synthetic order with a distinctive fictional address and check both the replay and the exported data for that string. Inspect custom metadata separately. Putting the address into a span attribute would undermine the point of disabling payload capture. Use an opaque test identifier to correlate the browser recording with the backend run.",
+        "That choice changes which questions an engineer can answer. Timing can reveal that the assistant called the carrier twice. Determining whether it sent the wrong shipment number on the first attempt may require a controlled reproduction with content enabled and fictional records. Restrict access to that environment and decide who needs to see the captured payloads before collecting them."
+      ]
+    },
+    {
+      "heading": "Checking the migration with a deliberate retry",
+      "paragraphs": [
+        "Cloudflare’s tracing guide, updated December 17, calls for enabling agent tracing in account observability settings and adding an otlp binding to the Worker. Teams using Wrangler need version 4.172.0 or later for the binding. Existing users should upgrade their framework packages, remove the legacy observability.agents setting from Wrangler and pass the binding to the framework’s tracing option. In the PiHarness example, the binding supplies the exporter.",
+        "Test the change with a mock carrier that times out once and succeeds on the next call. Confirm that the dashboard shows a fresh run containing both attempts and that the final answer includes both delivery dates. Repeat with a normal response to establish a baseline. Cloudflare also exposes traces through its SQL API and cf sql query, so teams can compare token usage and tool activity across repeated trials. Keep the model and input fixed while changing the carrier behavior. That makes it easier to tell whether a retry also caused another round of generation."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Cloudflare · Agent tracing · December 17",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/"
+    },
+    {
+      "label": "Cloudflare Agents · Tracing guide · December 17",
+      "url": "https://developers.cloudflare.com/agents/runtime/observability/tracing/"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Cloudflare 更新代理追蹤機制，Workers 用戶需改接 OTLP",
+      "summary": "Cloudflare 讓同一次代理執行的模型與工具呼叫在重啟後仍可一起檢視。沿用 Workers 追蹤的團隊需要調整設定，也得留意預設會記錄哪些對話內容。",
+      "tags": ["Cloudflare", "Agents", "Workers", "OTLP"],
+      "imageAlt": "時間軸上兩次模型呼叫之間的工具重試紀錄",
+      "imageCaption": "同一次代理執行中，物流查詢失敗後再試一次。",
+      "sections": [
+        {
+          "heading": "客服還能回話，為什麼儀表板看不到新對話？",
+          "paragraphs": [
+            "客服助理照常回覆，Worker 也持續收到請求，工程師打開 Agents 儀表板，卻找不到剛才那筆對話。Cloudflare 在 2026 年 12 月 17 日的公告中特別提醒，過去只靠 Workers 追蹤功能收集代理紀錄的團隊，在完成設定遷移前就會遇到這種情況。本站 12 月 18 日的報導透過一個客服查件的例子，說明這次調整如何影響延遲排查。",
+            "現在使用 Pi 或 Flue 的代理，即使工作橫跨多次執行環境呼叫，或在程序重啟後接續處理，Cloudflare 仍能把同一趟工作的步驟串成一份追蹤紀錄。每個操作都有自己的起訖時間，形成一段稱為 span 的區間。從這些區間的上下層關係，可以看出某次模型推論或工具呼叫屬於哪一段工作。當多名顧客同時查件，光靠請求時間排序，很容易把不同人的查詢混在一起。",
+            "假設一位顧客想知道兩件包裹分別何時送達。客服助理可能先請模型判讀問題，分頭向兩家物流公司查詢，再把查到的資料交給模型整理成一句回覆。其中一家物流公司若逾時，工具還得再試一次。顧客只感受到畫面停了很久，工程師如果只看到最後那筆成功的請求，可能會漏掉第一次失敗花掉的時間，以及重試之前的等待。"
+          ]
+        },
+        {
+          "heading": "物流查詢的時間要怎麼算",
+          "paragraphs": [
+            "儀表板提供兩種檢視方式。若有保留內容，透過工作階段回放可以順著對話查看工具實際傳回哪些資料。遇到顧客反映速度慢，則可以先看瀑布圖，從第一次模型呼叫往下追蹤兩筆物流查詢，最後確認模型何時開始撰寫答案。除了找出耗時最長的橫條，也要留意橫條之間的空白。",
+            "如果兩筆查詢同時送出，一筆花兩秒，另一筆花五秒，顧客等到兩邊結束只過了五秒。直接加總會算成七秒。假如較慢的那筆還要重試，就得把第一次結束到第二次開始之間的空檔另外量出來。程式可能刻意延後下一次請求，避免服務繁忙時持續加重負擔。先核對重試策略，才能判斷其中有幾秒真的花在等物流商回應。",
+            "同時開啟 Workers 追蹤後，還能對照底層的網路請求或 D1 資料庫查詢。假設工具先從資料庫拿到物流單號，再連到外部服務，而資料庫很快就查完，工具卻遲遲沒有結束，接下來就能集中檢查取得單號後的工作。彙報總耗時時，工具內部的資料庫查詢已經包含在整段時間裡，記得避免重複計算。",
+            "前端還有另一組值得量的時間。從按下送出到畫面出現第一段文字要多久？從看到第一個字到完整答案出現又隔了多久？拿同一次測試的數字和儀表板對照，如果伺服器早已完成工作，頁面卻仍然空白，就值得用瀏覽器開發工具檢查串流資料有沒有被暫存，以及畫面何時更新。單看代理的紀錄無法得知顧客真正看到答案的時間。"
+          ]
+        },
+        {
+          "heading": "回覆只寫送達日，紀錄裡卻可能有完整地址",
+          "paragraphs": [
+            "重新接上正式流量之前，團隊得先決定要留下哪些資料。依照 Cloudflare 的說明，預設記錄範圍涵蓋系統指示、提示詞、模型回答、工具定義、呼叫參數、回傳結果與錯誤內容。以查件為例，客服最後可能只說週五送達，物流商回傳的原始資料卻包含收件人的住址。只檢查聊天室截圖，很容易漏掉這部分。",
+            "初次部署可以先在代理框架設定 content: false，只收集中繼資料。準備一張測試訂單，填入容易辨識的虛構地址，再到工作階段回放與匯出資料裡搜尋這段文字。自訂欄位也要另外檢查。如果程式主動把地址寫進追蹤區間的屬性，即使關閉內容記錄仍有外洩風險。需要串起瀏覽器與後端紀錄時，可以共用一組不含個資的測試編號。",
+            "這項取捨會直接影響排查的深度。從時間軸可以看出物流工具被呼叫兩次，但若想確認第一次是不是傳錯單號，可能就得在隔離環境中用虛構資料重現問題，並暫時開啟內容記錄。收集之前先限制環境的存取權限，確認哪些人需要查看原始資料。"
+          ]
+        },
+        {
+          "heading": "刻意讓第一次查詢逾時，驗證遷移結果",
+          "paragraphs": [
+            "Cloudflare 在 12 月 17 日更新的追蹤指南中說明，帳戶層級要先啟用代理追蹤，再替 Worker 加入 otlp 綁定。使用 Wrangler 的專案需要 4.172.0 以上版本。既有用戶還得更新框架套件，移除原本的 observability.agents 設定，再把綁定傳給框架的 tracing 選項。官方的 PiHarness 範例用這個綁定匯出追蹤資料。",
+            "驗收時可以模擬一家第一次逾時、第二次正常回應的物流商，確認儀表板出現新的執行紀錄，兩次嘗試都在同一份紀錄裡，最後的回答也列出兩件包裹的送達日期。再跑一次全程正常的查詢當作比較基準。團隊還能透過 SQL API 或 cf sql query 比較多次測試的工具活動與權杖用量。固定模型與輸入問題，只改變物流商的回應方式，就比較容易看出工具重試是否也讓模型多生成了一輪。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Cloudflare · 代理追蹤公告 · 12 月 17 日",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/"
+        },
+        {
+          "label": "Cloudflare Agents · 追蹤指南 · 12 月 17 日",
+          "url": "https://developers.cloudflare.com/agents/runtime/observability/tracing/"
+        }
+      ]
+    }
+  }
+}
