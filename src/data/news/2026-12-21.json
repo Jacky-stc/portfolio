@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-21",
+  "slug": "vercel-sandbox-android-16-adb",
+  "image": "/images/vercel-sandbox-android-16-adb.svg",
+  "title": "Vercel Sandbox brings Android 16 to browsers and coding agents",
+  "summary": "A reviewer and a coding agent can test the same Android build through a browser and adb. A checkout bug illustrates where that setup works and where it falls short.",
+  "tags": ["Vercel Sandbox", "Android 16", "adb"],
+  "imageAlt": "A phone with an open keyboard connected to a terminal",
+  "imageCaption": "Testing a checkout button while the keyboard is open.",
+  "sections": [
+    {
+      "heading": "A browser window onto Android 16",
+      "paragraphs": [
+        "A checkout button disappears when the keyboard opens. The developer who changed the form can reproduce the bug on a phone, but the coding agent working on the fix has only seen a screenshot of the empty page. How can the two check the same build at the moment the keyboard covers the button?",
+        "On December 18, 2026, Vercel announced a public Android 16 image from Vercel Labs. It runs Android natively on arm64 sandboxes in the iad1 region. Developers can interact with the screen in a desktop browser while an agent uses Android Debug Bridge (adb) inside the sandbox. For this December 21 edition, consider how that combination changes the evidence a team can collect before merging a mobile interface fix.",
+        "The browser acts as a remote display. Android runs the installed app and handles its layout, focus and keyboard. A component rendered in a narrow desktop viewport can reveal a wrapping problem, yet it tells you little about how the Android activity responds when a text field gains focus. With the remote phone, a reviewer can open the actual build and watch what happens to the bottom of the form."
+      ]
+    },
+    {
+      "heading": "Two ways to reach the same screen",
+      "paragraphs": [
+        "Vercel’s JavaScript example opens a named sandbox with the vercel-labs/sandbox/android:latest image and publishes port 8080. Inside the sandbox, android-up starts Android and a service called screen-relay. Once ready, it prints a viewer address called LIVE_URL. A current version of Chrome, Edge or Safari with H.264 support through WebCodecs can display the stream. Mouse and keyboard input let a reviewer operate the phone.",
+        "The agent can install a test APK, send taps and swipes and capture screenshots using adb. A useful division of work is to have the agent prepare a cart with sample items and navigate to the address form. Then let the reviewer take control to try the interaction that originally failed. Pause scripted input during that handoff. Otherwise a tap intended for the address field might land on a dialog the reviewer just opened.",
+        "For a repeatable test, capture three states. First show the form before focus, then the last field with the keyboard visible, then the result of activating the checkout button. Include the build identifier and the test data alongside those images. If the third capture still shows the form, check whether validation rejected the address before filing another layout bug.",
+        "A screenshot that shows a button above the keyboard answers only the visibility question. Ask the agent to verify that tapping it reaches an order review page with the expected address. A transparent overlay can leave the label perfectly legible while intercepting the tap. This is where a short sequence of actions gives the reviewer more information than a polished image of the final layout."
+      ]
+    },
+    {
+      "heading": "A resumed phone remembers yesterday’s cart",
+      "paragraphs": [
+        "Vercel preserves installed applications and files when Android restarts and when a sandbox stops and resumes. That makes it possible to leave a difficult case ready for someone in another time zone. It also creates a subtle source of false passes. A previous test might have saved a valid address, allowing checkout to continue even if the new form never saved its changes.",
+        "Give each run a distinctive fictional apartment number and look for it on the review page. For the returning customer case, start with an old number, change it and verify the replacement. For a first visit, use a dedicated disposable sandbox and run android-up --wait --reset to erase phone data before installing the build. Keep the original reproduction intact until someone has checked the fix.",
+        "The viewer address deserves similar care. Anyone who obtains the token embedded in that link can see and operate the phone. The viewer has a single token and lacks individual accounts. Keep the URL out of build logs, screenshots and pull request comments. If it leaks, Vercel documents android-up --wait --restart as the way to replace it. That operation serves a different purpose from wiping the device for a clean test."
+      ]
+    },
+    {
+      "heading": "Which failures still need another device?",
+      "paragraphs": [
+        "The image uses the Android Open Source Project build without Google Play services. Vercel explicitly excludes apps that require those services or Play Integrity. Check that dependency before assigning an agent a full checkout scenario. If a required sign-in step depends on those services, the run may end before it ever reaches the address field. An internal build with a test session can isolate the layout question, provided the report clearly identifies the skipped sign-in step.",
+        "The stream also carries no audio and does not synchronize the clipboard. A silent recording cannot establish whether an app played a confirmation tone. Likewise, pasting from a laptop into the remote viewer is a poor test of an Android paste handler. Copy text within Android first and paste it into the field there.",
+        "For the checkout change, a useful review note would specify the Android version, the build, whether the device retained earlier data and the exact address shown after the tap. Attach the three captures with synthetic data and reserve a separate check on a supported phone for the production login and payment flow. That gives the next reviewer a precise account of what passed and what remains untested."
+      ]
+    }
+  ],
+  "sources": [
+    { "label": "Vercel · Run Android in Vercel Sandbox", "url": "https://vercel.com/changelog/run-android-in-vercel-sandbox" },
+    { "label": "Vercel Sandbox · Android", "url": "https://vercel.com/docs/sandbox/examples/android" }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Vercel Sandbox 支援 Android 16，開發者與 AI 代理可共用測試手機",
+      "summary": "開發者能從瀏覽器操作手機，代理則透過 adb 測試同一份安裝檔。從鍵盤遮住結帳按鈕的案例，了解如何驗證修正與辨識環境限制。",
+      "tags": ["Vercel Sandbox", "Android 16", "adb"],
+      "imageAlt": "展開鍵盤的手機與右側終端機相連",
+      "imageCaption": "在鍵盤展開時測試結帳按鈕。",
+      "sections": [
+        {
+          "heading": "從瀏覽器操作一支 Android 16 手機",
+          "paragraphs": [
+            "顧客填到收件地址的最後一欄，鍵盤一升起，結帳按鈕就消失了。修改表單的開發者拿起手機就能重現問題，負責修正程式的 AI 代理卻只看過一張空白表單截圖。要怎麼讓雙方打開同一份安裝檔，一起檢查鍵盤遮住按鈕的那一刻？",
+            "Vercel 在 2026 年 12 月 18 日公布由 Vercel Labs 提供的公開映像檔，可以在 iad1 區域的 arm64 沙箱裡原生執行 Android 16。開發者能從桌面瀏覽器操作手機，代理則能在沙箱裡使用 Android Debug Bridge（adb）。本站 12 月 21 日以行動版結帳表單為例，看看這兩種操作方式能讓團隊在合併程式碼之前，取得哪些判斷修正是否有效的證據。",
+            "瀏覽器在這裡扮演遠端螢幕的角色。實際執行應用程式、安排畫面、處理輸入焦點與鍵盤的都是 Android。把桌面瀏覽器縮到手機寬度，或許能看出文字在哪裡換行，但很難據此判斷文字欄位取得焦點時，Android 的活動視窗會怎麼調整。透過遠端手機，審查者可以直接打開待測版本，觀察表單底部如何隨著鍵盤移動。"
+          ]
+        },
+        {
+          "heading": "人和代理怎麼接手同一個畫面",
+          "paragraphs": [
+            "Vercel 的 JavaScript 範例使用 vercel-labs/sandbox/android:latest 映像檔開啟具名沙箱，並對外提供連接埠 8080。沙箱內的 android-up 會啟動系統與負責傳送畫面的 screen-relay 服務。等手機準備好，終端機就會印出名為 LIVE_URL 的檢視連結。新版 Chrome、Edge 或 Safari 只要能透過 WebCodecs 解碼 H.264，就能顯示串流畫面，審查者也能用滑鼠和鍵盤操作手機。",
+            "代理可以透過 adb 安裝測試用的 APK、模擬點按與滑動，還能擷取螢幕畫面。實務上可以先請代理把幾件測試商品加進購物車，進入填寫地址的頁面，再交由審查者親手試一次當初出錯的操作。交接時記得暫停腳本，否則原本要點進地址欄位的指令，可能剛好按到審查者才打開的對話框。",
+            "為了讓下次測試有辦法比對，可以留下三張截圖。第一張記錄還沒選取欄位的表單，第二張保留游標停在最後一欄、鍵盤展開的狀態，第三張則記錄點下結帳之後的結果。附上建置版本與測試資料。如果第三張仍停留在原頁，先確認地址是否通過欄位驗證，再判斷是不是又碰到排版問題。",
+            "按鈕出現在鍵盤上方，只能證明使用者看得見它。還可以請代理確認點按後是否進入訂單確認頁，而且上面的地址與剛才輸入的一致。透明的覆蓋層即使完全沒有遮住文字，仍然可能攔截點按事件。把這幾步串起來，審查者就能區分按鈕看不到、按不到，以及按下後資料沒有更新這三種情況。"
+          ]
+        },
+        {
+          "heading": "重新啟動後，昨天的購物車可能還在",
+          "paragraphs": [
+            "依照 Vercel 的說明，重新啟動 Android 或暫停後恢復沙箱，手機裡的應用程式與檔案都會保留。這讓跨時區合作的同事能接手難以重現的現場，也可能讓原本應該失敗的測試意外過關。假如上一次測試已經儲存有效地址，即使新版表單根本沒有寫入這次的修改，顧客還是有機會進入下一頁。",
+            "簡單的辨識方法是每次都填入不同的虛構門牌號碼，再到確認頁找出這個數字。測試回訪顧客時，先保留舊門牌，修改後確認新值確實取代舊值。要模擬第一次使用的顧客，則可以另外準備專供測試的沙箱，執行 android-up --wait --reset 清除手機資料，再安裝待測版本。原先用來重現問題的手機可以留到同事確認修正有效為止。",
+            "交接時也要留意檢視連結的去向。網址裡含有存取權杖，取得連結的人都能觀看並操作手機。檢視器只有一組權杖，沒有獨立的使用者身分。建置紀錄、截圖和程式碼審查留言都應避開這段網址。萬一連結外流，官方文件建議執行 android-up --wait --restart 更換連結。這和為了清空測試資料而重設手機是兩種不同的操作。"
+          ]
+        },
+        {
+          "heading": "哪些情況還得換一支手機驗證？",
+          "paragraphs": [
+            "這份映像檔採用 Android 開放原始碼專案的版本，沒有搭載 Google Play 服務。Vercel 明確指出，必須使用這套服務或 Play Integrity 的應用程式無法正常運作。交付完整結帳任務之前，先確認登入流程是否有這類依賴，否則代理可能連地址欄都到不了。團隊可以用預先登入測試帳號的內部版本單獨檢查排版，並在報告上註明這次跳過了登入步驟。",
+            "畫面串流也不含聲音，兩端的剪貼簿無法同步。從錄影聽不到聲音，無法推斷應用程式是否有播放訂單確認音效。想測試地址欄的貼上功能，應先在手機系統內複製一段文字，再貼進欄位，避免把筆電與手機之間的剪貼簿限制誤判為程式錯誤。",
+            "回到這次結帳修改，審查紀錄可以寫清楚系統與建置版本、手機是否沿用舊資料，以及點按後顯示的確切地址。附上使用虛構資料的三張截圖，再把正式登入與付款流程留給支援所需服務的手機驗證。接手的人就能直接看出哪些行為已經通過測試，哪些還得另外確認。"
+          ]
+        }
+      ],
+      "sources": [
+        { "label": "Vercel · Run Android in Vercel Sandbox", "url": "https://vercel.com/changelog/run-android-in-vercel-sandbox" },
+        { "label": "Vercel Sandbox · Android", "url": "https://vercel.com/docs/sandbox/examples/android" }
+      ]
+    }
+  }
+}
