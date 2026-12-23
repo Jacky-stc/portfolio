@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-23",
+  "slug": "github-copilot-claude-56-gpt-ada",
+  "image": "/images/github-copilot-claude-56-gpt-ada.svg",
+  "title": "GitHub Copilot adds Claude Opus and Sonnet 5.6 and previews GPT-Ada",
+  "summary": "Access depends on subscription and retention settings. A search bug offers a way to compare coding assistants on the same frontend task.",
+  "tags": ["GitHub Copilot", "Claude", "GPT-Ada"],
+  "imageAlt": "A model menu next to a search field with two request timelines",
+  "imageCaption": "The second search completes before the first.",
+  "sections": [
+    {
+      "heading": "Why two developers see different menus",
+      "paragraphs": [
+        "A developer opens Copilot in Visual Studio Code and finds Claude Sonnet 5.6. A colleague investigating a browser bug expects to see Claude Opus 5.6 alongside it. Before either spends an afternoon reinstalling extensions, two questions are worth asking. Which subscription supplies the seat, and what has the organization agreed to let the provider retain?",
+        "GitHub announced general availability for both Anthropic models on December 21, 2026. In a separate announcement that day it opened a private preview of OpenAI’s GPT-Ada. For teams planning a trial this December 23, those releases create three distinct paths to access, even when everyone works in the same editor.",
+        "Copilot Pro includes Sonnet 5.6. The list for Opus starts at Pro+. Both models are available on Pro+, Max, Business and Enterprise. GitHub lists the CLI, cloud agent, Xcode, JetBrains IDEs and GitHub Mobile among the supported interfaces. Record the client alongside the model when comparing results. An assistant with a local test runner can gather very different evidence from one reading a conversation on a phone."
+      ]
+    },
+    {
+      "heading": "What happens to a prompt after the answer arrives",
+      "paragraphs": [
+        "Sonnet follows the organization’s usual default for new models. It can appear automatically unless an administrator disables that default or switches off the individual model. For organizations outside the eligible zero data retention program, Opus 5.6 starts disabled. An administrator must review the retention notice and explicitly enable access.",
+        "GitHub says that without zero data retention, Anthropic keeps data including prompts and responses from Opus 5.6 to help safety classifiers identify harmful use. GitHub also says Anthropic excludes that material from model training. A team reviewing a contract needs to ask separately whether the provider may store a request and whether it may use that request for training. The answer to the second question leaves the first open.",
+        "Consider an engineer pasting a failing browser test into chat. The component may be open source while the expected output includes a customer’s address copied from a support ticket. An assistant proposing an updated snapshot could repeat that address in its answer. Replacing the original fixture with invented data before starting the trial removes that exposure from both sides of the exchange.",
+        "Eligible enterprises already enrolled in zero data retention follow their usual default policy for Opus. GitHub directs new requests to the customer’s account team. Its support desk cannot determine eligibility or activate access. After approval a Business or Enterprise administrator still needs to enable the model policy. Decide who will verify that step before scheduling a trial with private code."
+      ]
+    },
+    {
+      "heading": "A search box that displays the previous answer",
+      "paragraphs": [
+        "GitHub reports early gains for both models on terminal and multistep tasks against their respective 5.5 predecessors. In Visual Studio Code it reports similar performance across Opus generations with fewer tokens for 5.6. Those observations suggest an experiment for a frontend team that spends hours reviewing intermittent bugs. Can the assistant turn an occasional failure into a repeatable test and explain why its patch works?",
+        "Take a search box that fetches suggestions as someone types. A request for “ta” starts first. A request for “tai” starts next and finishes quickly. The screen briefly shows the right suggestions, then the older response arrives and replaces them. A screenshot of the final list hides the order of events. A reliable reproduction needs control over when each request finishes.",
+        "Give each model the same starting commit and a simulated service that lets the test release responses independently. Ask for a test that fails on the original code, then a minimal fix. Have a reviewer run it with the shorter query finishing last and again with the normal order. Finally, clear the field while a request is pending. An empty box that suddenly displays old results exposes a case that a check against the latest submitted query alone can miss.",
+        "Measure how often the patch passes all three cases, how many times a person intervenes and how long review takes. GitHub applies provider list prices to the two Claude models under usage billing. Compare the total charge across all attempts with the number of accepted fixes. A short successful run can look cheap if the calculation silently drops the failed attempts that preceded it."
+      ]
+    },
+    {
+      "heading": "Where GPT-Ada fits in the trial",
+      "paragraphs": [
+        "GitHub describes GPT-Ada as a candidate for extended investigations where multiple agents pursue competing explanations. In the search example, one investigation could look at response ordering while another checks whether a shared cache reuses results across queries. Ask for a small experiment that distinguishes those explanations. Reproducing the failure with the cache bypassed would give the reviewer a reason to examine the rendering path first.",
+        "The preview initially targets selected Business and Enterprise customers. Organizations can send a proposed use case to their GitHub account team, with admission subject to capacity and safeguards. Until access arrives, the test fixture and review criteria are enough to start comparing the available models. Keeping the original failing version also gives a later participant exactly the same bug to solve."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub · Claude Opus 5.6 & Sonnet 5.6",
+      "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+    },
+    {
+      "label": "GitHub · GPT-Ada",
+      "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+    }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "GitHub Copilot 上線 Claude Opus 與 Sonnet 5.6，限量預覽 GPT-Ada",
+      "summary": "訂閱方案與資料保留政策會影響模型選單。以搜尋建議被舊結果覆蓋為例，看看前端團隊如何用同一道題評估程式助理。",
+      "tags": ["GitHub Copilot", "Claude", "GPT-Ada"],
+      "imageAlt": "模型選單旁的搜尋框與兩條請求時間軸",
+      "imageCaption": "第二次搜尋比第一次更早完成。",
+      "sections": [
+        {
+          "heading": "為什麼同事看得到的模型，我卻找不到？",
+          "paragraphs": [
+            "一名開發者在 Visual Studio Code 打開 Copilot，看到了 Claude Sonnet 5.6。另一名正準備追查瀏覽器問題的同事，卻找不到預期會一起出現的 Claude Opus 5.6。與其花一下午反覆安裝擴充套件，先確認兩件事就能縮小範圍。自己的帳號用的是哪個訂閱方案？公司允許模型供應商保留哪些資料？",
+            "GitHub 在 2026 年 12 月 21 日宣布 Anthropic 這兩款模型正式上線，同一天也另行宣布開放部分客戶預覽 OpenAI 的 GPT-Ada。對於打算在 12 月 23 日開始試用的團隊來說，即使所有人都用同一套編輯器，取得這三款模型的條件也各有不同。",
+            "訂閱 Copilot Pro 就能用 Sonnet 5.6，Opus 則從 Pro+ 起跳。兩款模型都支援 Pro+、Max、Business 與 Enterprise。GitHub 列出的操作介面還包括命令列、雲端代理、Xcode、JetBrains 開發環境與手機應用程式。比較模型時也值得記下使用介面。能在本機執行測試的助理，和只能從手機對話讀取問題描述的助理，手上掌握的線索可能相差很大。"
+          ]
+        },
+        {
+          "heading": "回答送達後，提示詞去了哪裡？",
+          "paragraphs": [
+            "Sonnet 沿用組織對新模型的預設政策。除非管理員關閉自動啟用功能，或單獨停用這款模型，否則成員可能直接在選單看到它。對於沒有加入適用的零資料保留方案的組織，Opus 5.6 預設關閉。管理員需要先閱讀資料保留通知，再明確開啟這款模型的使用權限。",
+            "根據 GitHub 的說明，在未採用零資料保留的情況下，Anthropic 會保存使用 Opus 5.6 時的提示詞、回答等資料，供安全分類器辨識有害用途。GitHub 也說明這批資料不會用於訓練模型。團隊審查合約時，得把供應商能否儲存請求，以及能否拿請求來訓練模型分開確認。即使後者已經有明確答案，也無法由此推論前者。",
+            "舉例來說，前端工程師把失敗的瀏覽器測試貼進聊天室，元件本身可能完全開源，測試預期顯示的內容卻帶有從客服工單複製過來的真實收件地址。助理建議更新測試快照時，還可能把整段地址寫進回答。試用前先把測試資料換成虛構地址，就能避免在問題與答案裡都留下顧客個資。",
+            "符合資格且已加入零資料保留方案的企業，會沿用既有的模型啟用政策。想新申請的團隊應聯絡 GitHub 客戶經理，一般客服無法判定資格或代為開通。核准後仍需要企業或商務方案的管理員啟用模型政策。安排私有程式碼試用之前，可以先指定由誰確認這最後一步。"
+          ]
+        },
+        {
+          "heading": "搜尋框為什麼顯示上一次的答案",
+          "paragraphs": [
+            "GitHub 表示，早期測試中兩款模型在終端機與多步驟任務上的成績都比各自的 5.5 版好。在 Visual Studio Code 裡，兩代 Opus 表現相近，新版消耗的詞元較少。對常花好幾小時審查偶發錯誤的前端團隊來說，可以用一道更貼近日常工作的題目來評估。助理能不能把偶爾才出現的錯誤變成穩定重現的測試，並解釋修正為何有效？",
+            "想像一個會隨著輸入文字即時查詢建議的搜尋框。使用者先打了「ta」，第一筆請求送出。接著打成「tai」，第二筆請求很快就收到回覆。畫面短暫顯示正確的搜尋建議，卻在第一筆回覆抵達後又被舊結果蓋過去。只看最後一張截圖，很難還原事情發生的先後。要讓測試穩定重現問題，就得能控制每筆請求完成的時間。",
+            "可以讓各款模型從同一個提交開始，提供一個能分別控制兩筆回覆時機的模擬服務。先請助理寫出在原版程式上會失敗的測試，再提出最小幅度的修正。審查者先讓較短的查詢最後才完成，再依照正常順序跑一次。最後趁請求還沒結束就清空輸入欄。如果空白欄位下方突然冒出舊建議，就能抓到只比對最後一次送出查詢時容易漏掉的情況。",
+            "每次記下修改能否通過這三項測試、需要人工介入幾次，以及審查花了多少時間。兩款 Claude 模型在按用量計費時都採供應商牌價。估算每份可接受修正的費用，可以把所有嘗試的支出加總，再除以通過審查的修正數量。只挑最後成功的那一次來算，很容易漏掉先前反覆失敗的成本。"
+          ]
+        },
+        {
+          "heading": "什麼時候值得加入 GPT-Ada",
+          "paragraphs": [
+            "GitHub 將 GPT-Ada 定位在需要長時間追查的程式設計工作，可以協調多個代理分頭檢驗不同解釋。以上述搜尋框為例，一邊可以調查回覆順序，另一邊檢查共用快取是否把不同查詢當成同一筆。審查者可以要求代理設計一個能區分兩種解釋的小實驗。如果繞過快取仍能重現問題，就有理由先檢查更新畫面的程式。",
+            "這次預覽只開放部分商務與企業客戶。組織可以把預計使用的情境交給 GitHub 客戶經理，能否加入還要看服務容量與防護措施。等待期間就能先拿相同的測試資料與審查條件比較現有模型。保留最初能重現錯誤的版本，之後加入的模型也有機會解同一道題。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "GitHub · Claude Opus 5.6 & Sonnet 5.6",
+          "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        },
+        {
+          "label": "GitHub · GPT-Ada",
+          "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+        }
+      ]
+    }
+  }
+}
