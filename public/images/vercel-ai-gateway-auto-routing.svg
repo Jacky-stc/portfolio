@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#141619"/>
+  <g stroke="#ffd36b" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M72 140h108q16 0 16 16v68q0 16-16 16h-64l-34 26v-26H72q-16 0-16-16v-68q0-16 16-16zM84 178h84m-84 25h50M196 190h64"/>
+    <path d="M260 190l40-40 40 40-40 40z" fill="#ffd36b" fill-opacity=".14"/>
+    <path opacity=".42" d="M300 150V66h190m-190 164v96h190m-170-116 36 36h134"/>
+    <path d="M320 170l30-30h140m-12-12 12 12-12 12"/>
+    <ellipse cx="410" cy="181" rx="22" ry="8"/>
+    <path d="M388 181v25a22 8 0 0 0 44 0v-25m-44 12a22 8 0 0 0 44 0"/>
+    <rect x="508" y="43" width="76" height="46" rx="12" fill="#ffd36b" fill-opacity="0.04"/>
+    <rect x="508" y="117" width="76" height="46" rx="12" fill="#ffd36b" fill-opacity="0.35"/>
+    <rect x="508" y="223" width="76" height="46" rx="12" fill="#ffd36b" fill-opacity="0.04"/>
+    <rect x="508" y="303" width="76" height="46" rx="12" fill="#ffd36b" fill-opacity="0.04"/>
+    <path d="M531 140l10 10 20-20"/>
+  </g>
+</svg>

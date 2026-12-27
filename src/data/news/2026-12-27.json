@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-27",
+  "slug": "vercel-ai-gateway-auto-routing",
+  "image": "/images/vercel-ai-gateway-auto-routing.svg",
+  "title": "Vercel AI Gateway tests automatic model routing with prompt caching",
+  "summary": "Auto Routing weighs task difficulty and cached input. A coding assistant shows why a short follow-up can stay on a more expensive model.",
+  "tags": ["Vercel", "AI Gateway", "Auto Routing"],
+  "imageAlt": "A chat bubble branches into four routes with a cache on the selected path",
+  "imageCaption": "A warm prompt cache can keep the next turn on the same model.",
+  "sections": [
+    {
+      "heading": "What does a two-word reply cost?",
+      "paragraphs": [
+        "A coding assistant has read a dozen React components, inspected a browser trace and proposed a fix for a slow product grid. The developer types “go ahead”. On its own, that message looks like a job for a small model. In context it authorizes a change to the way the application loads images, reserves space and handles failed requests. It also comes with a substantial history that another model might have to process from scratch.",
+        "On December 26, 2026, Vercel opened Auto Routing in AI Gateway to public beta. Applications can request vercel/auto in place of a specific model identifier. The gateway decides which model will answer, taking account of the work involved and the value of previously processed input. For frontend teams building assistants, the December 27 question is how to tell whether those decisions improve a complete interaction.",
+        "Vercel calls the component that assesses difficulty vercel/decision. Its job ends at classification. A separate model produces the answer. The classifier assigns requests to one of four tiers called Light, Standard, Advanced and Frontier. Vercel says the assessment retains context after tool calls so a brief confirmation can inherit the difficulty of the proposed work."
+      ]
+    },
+    {
+      "heading": "How a model earns the next turn",
+      "paragraphs": [
+        "The gateway starts with a selection of models that Vercel updates using benchmark results. A model on that list can still be ineligible for a particular request. For example, the files already in the conversation might exceed its context window. Team policies can also rule out a provider. The remaining candidates compete first on capability, then on estimated price after accounting for cached input.",
+        "That ordering matters when interpreting a bill. Two models might both be able to summarize a short error message. Price can decide between them. As the classifier grows more confident that a request needs Frontier capabilities, price carries less weight. Vercel says that at full confidence only capability counts. A team with a firm spending limit should keep its own budget checks in place.",
+        "The candidate list itself can change between releases of an application. A developer trying to reproduce an answer from last week should look up which model served it and when. Checking the model lineup in the dashboard today reveals the current choices. It cannot by itself explain a historical result."
+      ]
+    },
+    {
+      "heading": "Why a cheaper model can make the next reply more expensive",
+      "paragraphs": [
+        "Imagine the product grid investigation has accumulated forty thousand tokens of files and tool output. That figure is illustrative. The next instruction adds only a few words, but the assistant still needs the earlier material. If the existing provider can reuse most of that input from a prompt cache, switching to a lower priced model could mean paying to process the entire prefix again.",
+        "Vercel enables automatic caching for vercel/auto and uses session affinity to keep a conversation with the same provider and model while that cache is useful. A simpler follow-up can stay where it is. A harder request can justify a move when the added capability is worth losing the cache. Once the cache expires, the next user request brings the full eligible lineup back into consideration.",
+        "Tool results follow a more specific rule. When the assistant runs a test and receives its output, the result returns to the same model and provider without another classification call. That distinction matters for a progress display. Five test results arriving in succession may represent five operations under one routing decision. Counting each as a fresh choice would give users a misleading picture of what happened."
+      ]
+    },
+    {
+      "heading": "What the chat interface can show",
+      "paragraphs": [
+        "Vercel exposes routing information through providerMetadata.gateway.router. A chat client can keep the requested mode in the composer and attach the model that actually answered to each completed response. That leaves earlier answers correctly labeled when the user later asks in plain language to switch to a stronger model for a difficult review.",
+        "A useful interface test is to open two conversations in separate tabs, ask one for a summary and the other for a detailed patch, then arrange for the responses to arrive in reverse order. Check that each label comes from its own response. Repeat after reloading the history. An application that saves only the current selection may silently relabel every earlier message."
+      ]
+    },
+    {
+      "heading": "A fair comparison needs the whole task",
+      "paragraphs": [
+        "For a first trial, give a fixed model and the automatic route identical copies of the product grid project. Start both with an empty conversation. Ask each to diagnose the problem, approve the proposed edit, run the same browser checks and request a short explanation. Repeat with a pause long enough to observe a cache miss. Record the served model, input reuse where reported, total charge and time to the first visible text for each turn.",
+        "Judge the patch independently. Load the grid on a narrow screen, delay the image responses and verify that the product titles stay in place. Then force one image to fail and check that the link still works. Include the cost of retries and manual corrections before comparing accepted patches. A fast explanation at the end of the exchange is useful, but the developer still needs a working grid."
+      ]
+    }
+  ],
+  "sources": [
+    { "label": "Vercel · Auto Routing public beta", "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway" },
+    { "label": "Vercel · AI Gateway Auto Routing", "url": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing" }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Vercel AI Gateway 公開測試自動模型路由，將提示詞快取納入選擇",
+      "summary": "Auto Routing 會評估任務難度與快取成本。從程式助理修改商品列表的案例，看為什麼簡短追問仍可能沿用單價較高的模型。",
+      "tags": ["Vercel", "AI Gateway", "Auto Routing"],
+      "imageAlt": "對話框分出四條路徑，選中的路徑旁有快取圖示",
+      "imageCaption": "提示詞快取仍有效時，下一輪對話可以沿用原模型。",
+      "sections": [
+        {
+          "heading": "回一句「動手吧」要花多少錢？",
+          "paragraphs": [
+            "程式助理讀完十幾個 React 元件，檢查了瀏覽器的效能紀錄，提出改善商品列表載入速度的方案。開發者回了一句「動手吧」。單看這三個字，好像交給小模型就夠了。放回對話裡，這句話授權助理修改圖片載入方式、預留版面空間，還得處理請求失敗的情況。此時換一個模型接手，前面讀過的大量資料可能得從頭處理一遍。",
+            "Vercel 在 2026 年 12 月 26 日宣布 AI Gateway 的 Auto Routing 進入公開測試。應用程式可以在原本指定模型的位置填入 vercel/auto，讓閘道根據工作難度與已處理輸入的重用價值，決定由哪個模型回答。本站 12 月 27 日從前端團隊開發程式助理的角度，看看如何判斷這些選擇對一整段互動有沒有幫助。",
+            "Vercel 把負責評估難度的模型稱為 vercel/decision。它完成分類後，就由另一個模型產生答案。請求依難度分為 Light、Standard、Advanced 與 Frontier 四級。依官方說明，工具呼叫結束後，評估時仍會參考先前的對話，因此一句簡短的確認也能反映剛才那份修改計畫的難度。"
+          ]
+        },
+        {
+          "heading": "下一輪由哪個模型接手",
+          "paragraphs": [
+            "Vercel 參考基準測試成績挑選一批候選模型，並持續更新名單。即使名列其中，也得先看這次請求能不能交給它處理。舉例來說，對話裡累積的檔案可能已經超過某個模型一次能讀取的長度，團隊的使用政策也可能排除特定供應商。剩下的選項先比能力，再比較把輸入快取算進去之後的預估費用。",
+            "這個順序會影響團隊怎麼解讀帳單。假如兩款模型都足以摘要一段簡短的錯誤訊息，價格就有機會決定結果。隨著分類器愈來愈確定任務需要最高等級的能力，價格所占的比重也會逐漸下降。Vercel 表示，當判定為最高等級的機率達到百分之百，排序就只看能力。團隊如果有明確的支出上限，仍應保留自己的預算檢查。",
+            "即使應用程式沒有發版，候選名單也可能改變。工程師想重現上週的回答，應該先查當時是哪個模型提供服務，以及請求發生的時間。今天打開儀表板看到的是目前可選的對象，光靠這份名單很難解釋上週的結果。"
+          ]
+        },
+        {
+          "heading": "換成單價較低的模型，這一輪怎麼反而更貴？",
+          "paragraphs": [
+            "假設調查商品列表的過程中，程式檔案與工具輸出已經累積了四萬個詞元。這是示意數字。下一句指令雖然只多了幾個字，助理仍得參考先前讀過的內容。如果原供應商可以從提示詞快取重用大部分輸入，換到單價更低的模型卻得重新處理整段共同開頭，省下的單價差額就可能抵不過多出來的輸入費用。",
+            "Vercel 預設為 vercel/auto 開啟自動快取，並透過工作階段親和性，讓同一段對話在快取仍有效時繼續使用原本的供應商與模型。後續問題變簡單時，可以留在原處。遇到更難的工作，則要等額外能力帶來的好處值得放棄快取，才會切換。快取過期後，下一次使用者提出要求時，閘道就會重新考慮所有符合條件的選項。",
+            "工具結果另有明確規則。助理執行測試後，輸出會直接送回原本的模型與供應商，省去再呼叫一次分類器的步驟。這個差別會影響前端進度畫面的設計。連續收到五筆測試結果，可能只是同一次模型選擇底下的五個操作。如果每次都顯示正在重新挑選模型，使用者就會誤解等待時間花在哪裡。"
+          ]
+        },
+        {
+          "heading": "聊天畫面該顯示哪個名稱",
+          "paragraphs": [
+            "Vercel 透過 providerMetadata.gateway.router 提供路由資訊。聊天介面可以在輸入框旁保留使用者選擇的自動模式，並在每則完成的回答旁標示實際提供答案的模型。之後使用者用自然語言要求換成能力更強的模型審查複雜修改時，先前回答的標籤也能維持正確。",
+            "驗收時可以從兩個分頁分別開啟不同對話，一邊要求簡短摘要，另一邊要求完整修改，刻意讓較晚送出的請求先完成。檢查兩邊的標籤是否都來自各自收到的回覆，再重新載入歷史紀錄看一次。如果應用程式只儲存目前的選項，重新開啟對話時就可能把過去每則訊息都標成同一款模型。"
+          ]
+        },
+        {
+          "heading": "拿完整任務比較才看得出差異",
+          "paragraphs": [
+            "第一次試用時，可以讓固定模型與自動路由各自取得一份相同的商品列表專案，兩邊都從空白對話開始。先請助理找出問題，接著批准修改，執行相同的瀏覽器檢查，最後要求簡短說明。再做一輪，中途停留到能觀察到快取未命中為止。逐輪記錄實際回答的模型、可取得的輸入重用量、費用，以及送出後到畫面出現第一個字的時間。",
+            "程式修改的品質要另外驗證。用窄螢幕載入列表，延遲圖片回應，確認商品名稱是否留在原位。接著讓其中一張圖片載入失敗，檢查商品連結能否正常操作。比較每份通過驗收的修改花了多少成本時，也要把重試與人工修正算進去。最後一輪能迅速產生說明固然方便，開發者交付的商品列表仍得經得起這些操作。"
+          ]
+        }
+      ],
+      "sources": [
+        { "label": "Vercel · Auto Routing public beta", "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway" },
+        { "label": "Vercel · AI Gateway Auto Routing", "url": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing" }
+      ]
+    }
+  }
+}
