@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-28",
+  "slug": "github-copilot-jetbrains-cron-mcp",
+  "image": "/images/github-copilot-jetbrains-cron-mcp.svg",
+  "title": "GitHub Copilot for JetBrains adds cron scheduling and MCP prompts",
+  "summary": "A scheduled screenshot check shows where Copilot automations can need human input and how to test the new preview controls.",
+  "tags": ["GitHub Copilot", "JetBrains", "MCP", "cron"],
+  "imageAlt": "A clock connected to a dialog with two screenshot choices",
+  "imageCaption": "A scheduled comparison pauses for a baseline selection.",
+  "sections": [
+    {
+      "heading": "A morning report can still need a human",
+      "paragraphs": [
+        "Imagine opening WebStorm on Monday to find a report about visual changes to the checkout page. The report should compare the weekend build with the last approved screenshots and flag any movement in the order total. One morning the report is missing. The task started on time, but the service holding the screenshots had two approved baselines and needed someone to choose between them.",
+        "That example illustrates why two features in GitHub’s December 24, 2026 update to Copilot for JetBrains belong in the same conversation. Developers can use a cron trigger to start an automation at specified times. They can also respond to questions from a Model Context Protocol server during a tool call. For this December 28 edition, consider how a frontend team could test both features before relying on a daily report.",
+        "GitHub labels scheduling and stopping automations as preview features. The run details include a control to stop an active task. The announcement leaves several operational questions open, including what happens to a missed run when a laptop wakes up. A team counting on a report before a release meeting should measure that behavior on its own setup."
+      ]
+    },
+    {
+      "heading": "Three times to record during a trial",
+      "paragraphs": [
+        "Begin with a disposable project and a task that reads a small set of sample screenshots. Record the intended start time with its time zone, the actual start shown in the run history and the time a complete report becomes available. Those three timestamps separate a scheduling delay from time spent downloading images or waiting for a decision.",
+        "For the next run, close the laptop across the scheduled time and check the history after reconnecting. Repeat with the IDE open but the screenshot service unavailable. If both experiments leave an empty report folder, the run history may still tell two very different stories. In one case there may be no run to inspect. In the other a task may have started and encountered a service error.",
+        "Try the stop control during a deliberately slow comparison. Check whether the test directory already contains a partial report. A practical convention is to write intermediate output to a temporary location and publish the final file only after every expected viewport has a result. Include the build identifier and baseline revision in that file so a reviewer can spot a stale report even when its filename looks current."
+      ]
+    },
+    {
+      "heading": "When the screenshot service asks a question",
+      "paragraphs": [
+        "MCP calls this interaction elicitation. A server handling a tool request can ask the client to collect information from the person using it. GitHub says Copilot displays the request in the conversation. Depending on the request, the developer can complete a form there or open a browser link. The interface also offers ways to decline or cancel.",
+        "The November 25, 2025 edition of the MCP specification distinguishes structured form input from a separate interaction at a URL. For a screenshot comparison, a form could offer a choice between the current production baseline and a candidate redesign. If the service requires authentication, the browser flow lets the user deal directly with the service. Keep credentials out of ordinary chat fields.",
+        "A useful test is to run the comparison against two fixtures. Give the first one exactly one approved baseline. Give the second two equally plausible choices and leave the request unanswered. Inspect what the installed client records in each case. GitHub describes the interactive controls but makes no promise in this announcement that a scheduled task will resolve an ambiguous choice on its own.",
+        "For a recurring report, consider specifying the approved baseline identifier in the task and asking it to flag a missing identifier for review. Automatically picking the newest image could compare a redesigned checkout with itself. A perfectly clean result would then conceal precisely the change the team wanted to see."
+      ]
+    },
+    {
+      "heading": "Following an unexpected change into the editor",
+      "paragraphs": [
+        "Suppose the report shows that a long discount label pushes the total below the fold on a narrow screen. A developer starts an inline conversation next to the CSS rule and gets a suggested edit. The investigation expands to translated labels and the component that formats prices. GitHub’s new Continue in Chat action carries the conversation and pending edits into Copilot Chat. Inline sessions also remain in the chat history.",
+        "Before accepting the change, try the longest supported translation and increase the browser text size. Verify that the total remains readable and that the discount is still visible. If the agent proposes regenerating every reference image, the Comment action lets a reviewer decline the tool request and explain which comparison to run instead. Copy Command makes the proposed command available for inspection."
+      ]
+    },
+    {
+      "heading": "Who can start a remote session?",
+      "paragraphs": [
+        "The update also lets developers start conversations in a connected remote environment when the host permits it. In the other direction, once remote access is enabled, other Copilot clients can initiate sessions on the computer. GitHub says the setting named Allow creating new sessions defaults to on. A session appears as shared when its first message arrives.",
+        "On a shared test machine, check that setting before inviting someone to investigate a failed run. Agree on who will operate the session and who will review the screenshot evidence. A reviewer should be able to trace the final report back to the build, the chosen baseline and any manual decisions that changed the comparison."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "GitHub · Copilot for JetBrains",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+    },
+    { "label": "MCP · Elicitation · 2025-11-25", "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation" }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "JetBrains 版 GitHub Copilot 新增 cron 排程與 MCP 互動請求",
+      "summary": "從結帳頁截圖比對，看排程任務何時需要人工選擇，以及如何測試預覽版的啟動與停止功能。",
+      "tags": ["GitHub Copilot", "JetBrains", "MCP", "cron"],
+      "imageAlt": "時鐘連接到提供兩張截圖選項的對話框",
+      "imageCaption": "排程啟動的畫面比對正在等待使用者選擇基準圖。",
+      "sections": [
+        {
+          "heading": "排程準時啟動，為什麼早上還是沒看到報告？",
+          "paragraphs": [
+            "想像週一早上打開 WebStorm，原本應該有一份結帳頁的畫面差異報告，拿週末的建置結果比對上次核准的截圖，標出訂單總額的位置有沒有移動。偏偏今天報告沒出現。查了紀錄才發現，任務準時開始，但保存截圖的服務找到了兩套都通過審核的基準圖，正在等人決定該用哪一套。",
+            "這個假設情境把 GitHub 在 2026 年 12 月 24 日為 JetBrains 版 Copilot 推出的兩項功能串在一起。開發者可以用 cron 指定自動化任務的啟動時間，也能在工具執行途中回答模型上下文協定（MCP）伺服器提出的問題。本站 12 月 28 日以結帳頁為例，看看前端團隊在開始依賴每日報告之前，可以怎麼驗證這兩項功能。",
+            "GitHub 將排程與停止自動化任務列為預覽功能，使用者可以從執行詳情頁停止進行中的工作。公告沒有交代筆電從睡眠中喚醒後，錯過的任務會不會補跑。如果團隊打算在發版會議前根據報告決定要不要上線，就值得先在實際工作環境裡量一次。"
+          ]
+        },
+        {
+          "heading": "試跑時記下三個時間",
+          "paragraphs": [
+            "先用一個可隨時重建的測試專案，讓任務讀取少量範例截圖。記下原本預定的啟動時間和時區、執行紀錄顯示的實際開始時間，以及完整報告可供閱讀的時間。從這三個時間點，就能把等待排程啟動的時間，和下載圖片或等人決定所花的時間分開來看。",
+            "下一次讓筆電在預定時間前進入睡眠，過了時間再喚醒，重新連線後查看紀錄。接著讓開發環境保持開啟，改成讓測試用的截圖服務暫時無法連線。即使兩次實驗都只留下一個空的報告資料夾，背後的原因也可能完全不同。前者可能連一筆執行紀錄都沒有，後者卻可能已經啟動，只是讀取遠端資料時遇到錯誤。",
+            "還可以刻意放慢比對速度，中途按下停止，看看目錄裡是否已有一份只完成一半的報告。實務上可以把中間結果寫到暫存位置，等所有預定的畫面尺寸都有結果後，再發布正式檔案。檔案內也要附上建置編號與基準圖版本，免得今天的檔名底下放著昨天的資料，審查者卻無從辨認。"
+          ]
+        },
+        {
+          "heading": "截圖服務有問題要問時",
+          "paragraphs": [
+            "MCP 把這種互動稱為 elicitation。伺服器在處理工具請求時，可以請用戶端向使用者收集所需資訊。依 GitHub 的說明，Copilot 會把問題顯示在對話裡。視請求內容而定，開發者可以直接填寫表單，或打開連結到瀏覽器裡完成操作，也可以拒絕或取消。",
+            "2025 年 11 月 25 日版的 MCP 規格區分了兩種做法，一種是用表單收集有固定格式的資料，另一種是引導使用者前往指定網址完成互動。以截圖比對為例，表單可以列出目前正式站與新版設計兩套基準圖，請人選擇。如果服務要求登入，則可以在瀏覽器裡直接向該服務完成身分驗證，避免把登入憑證填進一般對話欄位。",
+            "測試時可以準備兩組資料。第一組只有一套核准的基準圖，第二組提供兩套看起來都合理的選項，然後刻意不回答問題，觀察目前安裝的版本分別留下什麼紀錄。GitHub 說明了人在畫面前可以怎麼操作，這份公告並沒有承諾排程執行時能自行解決選項不明的情況。",
+            "如果每天都要產生報告，可以直接在任務裡指定已核准的基準圖編號，查不到就標示需要人工確認。假如一律挑最新的圖片，新版結帳頁可能剛好拿自己和自己比對。報告看起來毫無差異，團隊最想發現的改動反而就這樣被掩蓋了。"
+          ]
+        },
+        {
+          "heading": "從一張異常截圖追到編輯器裡",
+          "paragraphs": [
+            "假設報告顯示，在窄螢幕上，一段太長的折扣說明把訂單總額擠到需要往下捲動才能看到的位置。開發者在 CSS 規則旁開啟行內對話，收到修改建議後，發現還得一起檢查多國語言文字與負責格式化價格的元件。這次新增的 Continue in Chat 可以把原先的討論與尚未接受的修改帶到 Copilot Chat，日後也能從聊天紀錄找回行內對話。",
+            "接受修改之前，可以換上支援語言中最長的譯文，再放大瀏覽器文字，確認總額仍然清楚可讀，折扣說明也沒有消失。如果代理提議重新產生全部基準圖，審查者可以用 Comment 拒絕這次工具請求，並說明只要重跑哪一組比對。想先檢查實際指令，也能透過 Copy Command 複製出來閱讀。"
+          ]
+        },
+        {
+          "heading": "誰能在遠端電腦上開新對話？",
+          "paragraphs": [
+            "這次更新也讓開發者在遠端主機允許的情況下，直接於已連線的環境建立對話。反過來看，一旦開啟遠端存取，其他 Copilot 用戶端也可以在這台電腦發起工作階段。GitHub 表示，Allow creating new sessions 這個選項預設開啟，第一則訊息抵達後，該工作階段就會顯示為共用。",
+            "若多人共用同一台測試機，邀請同事調查失敗的任務前，可以先確認這個選項，再約定由誰操作、誰核對截圖。審查者從最後一份報告，應該能追溯到當次建置、實際選用的基準圖，以及中途有哪些人工決定改變了比對範圍。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "GitHub · Copilot for JetBrains",
+          "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+        },
+        { "label": "MCP · Elicitation · 2025-11-25", "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation" }
+      ]
+    }
+  }
+}
