@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-29",
+  "slug": "vercel-drives-files-without-sandbox",
+  "image": "/images/vercel-drives-files-without-sandbox.svg",
+  "title": "Vercel opens direct file access to Drives without a sandbox",
+  "summary": "Apps can stage files before an agent starts and read results after it stops. A catalog review page illustrates how to handle partial writes and stale images.",
+  "tags": ["Vercel Drives", "Sandbox", "JavaScript", "Python"],
+  "imageAlt": "A drive linked to a browser showing two image crops",
+  "imageCaption": "The review page reads both thumbnails from one snapshot.",
+  "sections": [
+    {
+      "heading": "The report can outlive the machine that made it",
+      "paragraphs": [
+        "A designer opens a review link the morning after a coding agent finished rebuilding a product catalog. The agent has stopped. The designer wants to compare two thumbnail sizes and download the original image to check a crop. Should opening that link start another compute environment just to read three files?",
+        "On December 23, 2026, Vercel announced direct file access for Drives. An application can prepare files before a sandbox starts and retrieve saved results after it stops. The REST API, JavaScript and Python SDKs and Vercel CLI all offer ways to work with the files. For this December 29 edition, consider how a team could use that separation to build a review page for generated images.",
+        "The change gives the application a job that might previously have lived entirely inside the sandbox. It needs to decide which version of the work is ready for review. Seeing a filename in a directory tells the reviewer very little about whether the agent finished generating all the requested sizes or whether the captions belong to the same run."
+      ]
+    },
+    {
+      "heading": "A successful write can still leave an incomplete catalog",
+      "paragraphs": [
+        "Imagine a server preparing a job with a source photograph, a list of target dimensions and a JSON file containing translated captions. In JavaScript, the drive.fs interface in @vercel/drives offers familiar operations such as writeFile and readFile. The important extra step is flush. Changes can remain pending after a write succeeds. Flushing saves pending work and returns a revision identifier for the saved state.",
+        "Vercel’s file guide recommends an explicit flush before exporting data or taking a snapshot. Both operations use saved content. A useful handoff is to record the revision alongside the job identifier and verify the expected input files before letting the worker start. The application can then tell support staff which upload a job received even if another upload arrives later.",
+        "Python developers have a different failure case to test. Leaving an async with drive.fs() block triggers a flush even when an exception ends the block. Suppose the photograph and dimensions were written successfully but the caption generator failed. Those first two files can survive the exception. A dashboard that marks a job ready whenever it finds a photograph could now send an incomplete request to the worker.",
+        "A practical safeguard is to create a manifest only after validating all required inputs. Give each attempt its own directory and include the expected paths, locales and dimensions in the manifest. Before starting work, check the manifest against the files. This convention lets a retry distinguish useful leftovers from a complete submission without assuming that an exception rolled everything back."
+      ]
+    },
+    {
+      "heading": "Two conflicts that call for different responses",
+      "paragraphs": [
+        "Direct access also changes how an editor handles simultaneous updates. Suppose a reviewer edits the English caption while a sandbox has the drive mounted for writing. Vercel documents a 409 drive_busy response for an external filesystem change in that situation. Another write in progress can produce the same error. Preserve the draft in the editor and check which process owns the write before retrying.",
+        "Now suppose the sandbox has detached and a second reviewer has already corrected the caption. A client can send the revision it originally read as ifRevision with its proposed change. A different saved revision or pending changes can trigger a 409 revision_conflict. The pending flag helps distinguish unsaved work. Automatically resending the draft against a fresh revision could overwrite the second reviewer’s correction.",
+        "A better review screen displays the latest saved caption next to the draft and lets the author reconcile them. Because the revision covers the drive, another file might have changed while the caption stayed identical. Compare the actual text before asking someone to resolve a disagreement. That small check can save a needless interruption during a large import."
+      ]
+    },
+    {
+      "heading": "Give the review link a fixed target",
+      "paragraphs": [
+        "By default, file reads and directory listings follow the latest saved state, called head. Vercel notes that changes flushed by a sandbox can take about a minute to appear. A read overlapping a flush can also lag. If a worker reports completion before the page can see its final manifest, show that the results are still being checked and retry for a bounded period.",
+        "Once the expected files are visible, take a snapshot and verify its contents. Store its identifier with the review link. The SDK accepts that identifier as ref for reads, so the thumbnail, caption and download can all come from the same version. A later run can replace the working files while the designer continues reviewing the original crop.",
+        "Test the design by publishing two deliberately different versions of one product. Give the first a square thumbnail and the second a wide one, with distinct captions. Open the first link after the second job finishes and check the downloaded dimensions as well as the visible caption. Repeat with a missing translation to confirm that incomplete output stays out of review.",
+        "Finally, check the upload path with a real camera file. The documented limit for a single write is 3.5 MiB. A small thumbnail can pass every test while the original exceeds that limit. Validate sizes before starting the job and test the archive import path separately for larger assets. The designer should know which file needs attention before waiting for an agent to run."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Vercel · Drives without a Sandbox",
+      "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox"
+    },
+    { "label": "Vercel · Read and Write Drive Files", "url": "https://vercel.com/docs/drives/files" }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "Vercel Drives 開放直接讀寫檔案，無須啟動沙箱",
+      "summary": "應用程式可以在代理啟動前備妥檔案，停止後再讀取成果。從商品圖片審查頁看如何處理寫入不完整、版本衝突與讀取延遲。",
+      "tags": ["Vercel Drives", "Sandbox", "JavaScript", "Python"],
+      "imageAlt": "磁碟連接到顯示兩種圖片裁切比例的瀏覽器",
+      "imageCaption": "審查頁從同一份快照讀取兩種尺寸的縮圖。",
+      "sections": [
+        {
+          "heading": "沙箱停了，設計師還能看昨天的成果嗎？",
+          "paragraphs": [
+            "程式代理花了一個晚上重新製作商品目錄，隔天早上設計師打開審查連結時，代理已經停止執行。設計師想對照兩種尺寸的縮圖，再下載原始照片確認裁切位置。只為了讀取這三個檔案，還需要重新啟動一套運算環境嗎？",
+            "Vercel 在 2026 年 12 月 23 日宣布開放直接存取 Drives 裡的檔案。應用程式可以在沙箱啟動之前準備輸入資料，等沙箱停止後再取回已儲存的結果。開發者可以使用 REST API、JavaScript 與 Python 的開發套件，或透過命令列工具操作檔案。本站 12 月 29 日以商品圖片審查頁為例，看看團隊可以怎麼分開安排檔案管理與代理運算。",
+            "這項改變讓應用程式接手了一個過去可能完全由沙箱負責的判斷。到底哪個版本已經準備好讓人審查？即使目錄裡出現一張縮圖，審查者還是很難知道其他尺寸是否都已完成，也無法從檔名看出旁邊的說明文字和圖片是不是同一批產物。"
+          ]
+        },
+        {
+          "heading": "寫入成功，商品目錄仍可能缺件",
+          "paragraphs": [
+            "假設伺服器要準備一份工作，內容包括商品原圖、目標尺寸清單，以及存放多國語言圖說的 JSON 檔案。使用 JavaScript 的開發者可以透過 @vercel/drives 提供的 drive.fs 介面呼叫熟悉的 writeFile 與 readFile。這裡還有一道重要的手續叫做 flush。寫入成功後，變更可能仍在等待儲存。執行 flush 會保存待處理的變更，並傳回代表這次儲存狀態的版本編號。",
+            "Vercel 的檔案操作指南建議，在匯出資料或建立快照之前主動執行這道手續，因為兩者都只會讀取已儲存的內容。交付任務時，可以把版本編號與工作編號一起記下來，並在啟動執行程序前核對預期的輸入檔案。即使稍後有人又上傳了一批照片，客服人員仍能查到先前那份工作收到的是哪一次上傳的資料。",
+            "使用 Python 的團隊還得測試另一種失敗情境。離開 async with drive.fs() 區塊時，即使是因為發生例外而中斷，套件也會自動執行儲存。假設照片和尺寸清單都寫入成功，圖說產生器卻在最後一步出錯，前兩份檔案仍可能留下來。如果管理頁只要找到照片就把工作標成準備完成，執行程序收到的就會是一份缺少圖說的任務。",
+            "一種做法是讓每次嘗試都有自己的目錄，先驗證必填資料，再建立一份列出檔案路徑、語系與尺寸的清單。開始處理前，依照清單逐一核對實際檔案。這樣重跑時就能分辨哪些是可以沿用的中間產物、哪些是已經備齊的輸入，也不必假設發生例外就會自動撤銷先前所有寫入。"
+          ]
+        },
+        {
+          "heading": "同樣收到 409，編輯畫面該怎麼處理？",
+          "paragraphs": [
+            "假設審查者正在修改英文圖說，而沙箱仍以可讀寫的方式掛載這個磁碟。依照官方文件，此時從外部使用檔案系統介面修改內容，會收到 409 drive_busy。另一筆寫入還在執行時，也可能出現相同錯誤。編輯器可以先保留草稿，確認目前由哪個程序寫入，再決定何時重試。",
+            "換一個情境，沙箱已經卸載磁碟，另一名審查者也剛好修正了同一段圖說。用戶端提交修改時，可以透過 ifRevision 帶上最初讀到的版本編號。磁碟版本已經改變，或還有尚未儲存的變更，都可能收到 409 revision_conflict。回應中的 pending 欄位能協助判斷是否有變更等待儲存。若程式直接取得最新編號再送一次舊草稿，可能就把同事剛做的修正蓋掉了。",
+            "審查頁可以並排顯示最新儲存的圖說與手上的草稿，讓作者決定要怎麼整合。版本編號涵蓋整個磁碟，有時變動的只是另一個檔案，圖說本身完全相同。先比對實際文字，再決定是否需要請人處理差異，大量匯入時就能少打斷幾次編輯工作。"
+          ]
+        },
+        {
+          "heading": "讓審查連結指向固定版本",
+          "paragraphs": [
+            "讀取檔案與列出目錄時，預設會跟著稱為 head 的最新儲存狀態。Vercel 提醒，沙箱執行儲存後，變更可能要等約一分鐘才看得到。讀取與儲存同時發生時也可能有延遲。如果執行程序已回報完成，頁面卻還讀不到最終清單，可以先顯示正在核對結果，並在限定時間內重試。",
+            "等預期檔案都能讀到，就建立快照並檢查內容，把快照編號和審查連結一起儲存。開發套件允許讀取時透過 ref 指定快照，因此縮圖、圖說與下載檔案都能取自同一版本。下一批工作即使替換了工作目錄裡的圖片，設計師仍能繼續審查原本的裁切結果。",
+            "驗收時刻意為同一件商品製作兩個版本，第一版用正方形縮圖，第二版用橫幅，兩版搭配不同圖說。等第二次工作完成再打開第一個連結，除了看畫面上的文字，也要檢查下載圖片的尺寸。接著刻意少放一份翻譯，確認不完整的成果不會進入審查流程。",
+            "最後別忘了拿相機原檔測試上傳。文件列出的單次寫入上限是 3.5 MiB，小縮圖即使每次都通過，原始照片仍可能超過限制。可以在啟動工作之前先檢查檔案大小，較大的素材則另外測試封存檔匯入流程。這樣設計師就能提早知道哪張圖片需要處理。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vercel · Drives without a Sandbox",
+          "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox"
+        },
+        { "label": "Vercel · Read and Write Drive Files", "url": "https://vercel.com/docs/drives/files" }
+      ]
+    }
+  }
+}
