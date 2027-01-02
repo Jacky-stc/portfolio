@@ -1,0 +1,97 @@
+{
+  "date": "2027-01-02",
+  "slug": "river-1-base-vercel-ai-gateway",
+  "image": "/images/river-1-base-vercel-ai-gateway.svg",
+  "title": "River-1-Base brings a million-token context to Vercel AI Gateway",
+  "summary": "River AI’s pretrained model continues raw code. A date picker test shows how to measure whether extra repository context improves its suggestions.",
+  "tags": ["River AI", "AI Gateway", "MoE", "Testing"],
+  "imageAlt": "An editor cursor beside a calendar with a highlighted date",
+  "imageCaption": "A keyboard test checks where focus goes after the calendar closes.",
+  "sections": [
+    {
+      "heading": "What belongs before the cursor?",
+      "paragraphs": [
+        "A frontend engineer opens a component library and starts typing a test for a date picker. The file already contains imports, a helper that renders the calendar and three examples of keyboard navigation. The next test has a descriptive name and an opening brace. At that point, what would a model write if it could see the rest of the repository?",
+        "On January 1, 2027, Vercel added River AI’s River-1-Base to AI Gateway under the identifier river/river-1-base. The service gives developers a way to explore that question without first arranging infrastructure for a model with 2.66 trillion parameters. For this January 2 edition, the interesting part of the release is the word Base. It changes what an editor should send and what a reviewer should expect back.",
+        "River AI describes the published weights as a pretrained checkpoint trained on 15.42 trillion tokens. The team recommends giving it a document or source file to continue. It has not gone through the instruction tuning associated with a chat assistant. A conversational request for a test plan and a partially written test file are very different inputs, even if both mention the same keyboard behavior."
+      ]
+    },
+    {
+      "heading": "A test name can carry the specification",
+      "paragraphs": [
+        "Consider a calendar where pressing Escape should dismiss a popup and return focus to the button that opened it. A useful starting file might contain one passing test that opens the popup and another that checks focus after a date is selected. Leave their setup and assertions visible. Then begin a third test whose name describes both expected effects of Escape.",
+        "The existing examples supply details a human teammate would otherwise have to explain. They show which helper creates a user session, how the project identifies the trigger and whether interactions need to be awaited. The unfinished test gives the model a place to use those conventions. An editor can preview the continuation as a proposed insertion and let the developer decide where it should end.",
+        "That last decision deserves a test of its own. A completion may finish the intended function and continue into a plausible fourth example. In a scratch copy, try inserting a suggestion immediately before another test that already exists. Check whether the result duplicates that test, drops a closing brace or changes the scope of a shared setup function. A suggestion can look convincing in a small popup and still break the surrounding file."
+      ]
+    },
+    {
+      "heading": "How a large model divides the work",
+      "paragraphs": [
+        "Vercel reports that about 52.8 billion parameters are active for each token. River uses a mixture of experts, in which a router selects a subset of specialized computations for an input. Different tokens can take different paths through the network. The active count describes work selected for a token. The total count describes a much larger collection of weights that a deployment has to accommodate.",
+        "That distinction matters to anyone comparing hosted inference with running the published weights. Multiplying the active count by a storage size per parameter would leave out experts another token might need. A deployment estimate also has to include working memory for the current sequence. A team can try the hosted route first and collect realistic input lengths before estimating the resources required for its own installation.",
+        "The model card describes a native context window of one million tokens and a mix of local and global attention. Of 62 layers, 46 use a sliding window of 2,048 tokens and 16 provide global attention. Local layers keep a bounded recent history during incremental generation. Global layers still need information across the sequence. A long context therefore has a cost even though much of the network works on nearby material."
+      ]
+    },
+    {
+      "heading": "Does the whole repository help?",
+      "paragraphs": [
+        "Start with three versions of the same unfinished test. The first contains just the current file up to the cursor. The second adds the helper implementation and a nearby dialog test that demonstrates focus restoration. The third adds a broad selection of project files, including an older calendar component with different behavior. Keep the unfinished function identical at the end of each input.",
+        "Generate several continuations for each version with the same output budget. Record the time until the first useful line appears, the number of edits needed to run the test and how often the suggestion uses an obsolete helper. These observations can explain why a larger input helps one project and distracts another. The advertised context length describes capacity. The experiment measures whether the editor selected useful evidence.",
+        "Run each candidate against a working calendar and a deliberately altered local copy that closes the popup but leaves focus on the document body. A good regression test passes on the first and fails on the second for the expected reason. If both pass, inspect whether the generated code actually checks focus or merely verifies that the popup disappeared.",
+        "Finally, open the calendar with the keyboard, press Escape and continue with Tab in a browser. Compare the visible focus indicator and the next tab stop with the assertions in the accepted test. That gives the team a concrete way to evaluate a completion model. It can count how often the proposed code catches a real change in the interaction a keyboard user depends on."
+      ]
+    }
+  ],
+  "sources": [
+    { "label": "Vercel · River-1-Base on AI Gateway", "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway" },
+    { "label": "River AI · River-1-Base", "url": "https://huggingface.co/riverai-org/River-1-Base/blob/main/README.md" }
+  ],
+  "translations": {
+    "zh-TW": {
+      "title": "River-1-Base 登上 Vercel AI Gateway，原生支援百萬詞元上下文",
+      "summary": "River AI 的基礎模型可以接續原始碼。從日期選擇器的鍵盤測試，看如何驗證加入更多專案檔案能否改善程式碼補全。",
+      "tags": ["River AI", "AI Gateway", "MoE", "Testing"],
+      "imageAlt": "編輯器游標旁的月曆標出一個日期",
+      "imageCaption": "鍵盤測試檢查月曆關閉後焦點回到哪裡。",
+      "sections": [
+        {
+          "heading": "游標前面該放哪些程式碼？",
+          "paragraphs": [
+            "前端工程師打開共用元件庫，準備替日期選擇器補一個測試。檔案裡已經有匯入套件的程式碼、負責渲染月曆的輔助函式，以及三個用鍵盤操作的範例。工程師寫下新測試的名稱，打開大括號，游標停在下一行。如果模型還能看到整個專案，接下來會寫出什麼？",
+            "Vercel 在 2027 年 1 月 1 日宣布，AI Gateway 已經可以透過 river/river-1-base 呼叫 River AI 的 River-1-Base。開發者可以先試試上面的問題，省下為一個擁有 2.66 兆個參數的模型準備運算環境的工作。本站 1 月 2 日關注的是名稱裡的 Base。這個字會影響編輯器該送出什麼內容，也會改變審查者對回傳結果的預期。",
+            "River AI 在模型說明中指出，這次公開的權重來自使用 15.42 兆個詞元預訓練的基礎模型，還沒有經過聊天助理常見的指令微調。團隊建議直接提供一段文件或原始碼讓模型接著寫。即使描述的是同一種鍵盤操作，在對話框裡請模型規劃測試，和交給它一個寫到一半的測試檔案，提供的線索也大不相同。"
+          ]
+        },
+        {
+          "heading": "把預期行為寫進測試名稱",
+          "paragraphs": [
+            "假設月曆彈出後，使用者按下 Escape 應該關閉月曆，並把鍵盤焦點送回原本開啟月曆的按鈕。可以先在檔案裡保留兩個已通過的測試，一個示範怎麼打開月曆，另一個檢查選完日期後焦點在哪裡。讓模型看見這兩段程式如何準備環境、判斷結果，再開始寫第三個測試，把按鍵後應該發生的兩件事都寫進名稱。",
+            "這些範例交代了平常得另外向新同事解釋的細節。哪個輔助函式會建立模擬使用者？專案習慣用什麼方式找到開啟月曆的按鈕？每次操作之後是否需要等待非同步工作完成？寫到一半的函式提供了沿用這些慣例的位置。編輯器可以先預覽建議插入的內容，再讓工程師決定要接受到哪一行。",
+            "決定在哪裡截斷也值得單獨測試。模型寫完預期的函式後，可能順勢開始寫第四個看似合理的範例。可以在測試用的副本裡，把建議插在另一個現有測試之前，檢查結果有沒有重複原本的案例、漏掉右大括號，或改變共用初始化函式的作用範圍。在小小的預覽視窗裡看似合理的片段，插回原檔後仍可能讓其他測試失效。"
+          ]
+        },
+        {
+          "heading": "這麼大的模型如何分配運算？",
+          "paragraphs": [
+            "根據 Vercel 公布的數據，每處理一個詞元，約有 528 億個參數參與運算。River 採用混合專家架構，由路由器依據輸入挑選一部分專家負責處理。不同詞元通過網路時，可能走不同的路徑。啟用參數量描述的是處理當下這個詞元所選用的部分，總參數量則涵蓋部署環境必須容納的整套權重。",
+            "如果團隊正在比較託管推論和自行部署公開權重的成本，這兩個數字很容易混用。只拿啟用參數量乘上每個參數的儲存空間，會漏掉下一個詞元可能用到的其他專家。估算部署需求時還得算進處理當前序列需要的工作記憶體。團隊可以先用託管服務收集實際的輸入長度分布，再估算自行架設所需的資源。",
+            "模型文件列出原生支援一百萬詞元的上下文視窗，並說明局部與全域注意力如何搭配。全部 62 層裡，46 層採用長度為 2,048 個詞元的滑動視窗，另外 16 層使用全域注意力。逐步生成文字時，局部層只需保留有限長度的近期紀錄，全域層仍需要跨越整段序列的資訊。因此即使大部分層只處理鄰近內容，拉長輸入依然有成本。"
+          ]
+        },
+        {
+          "heading": "把整個專案交給模型有幫助嗎？",
+          "paragraphs": [
+            "可以為同一個未完成的測試準備三份輸入。第一份只放目前檔案從開頭到游標的程式碼。第二份另外附上輔助函式的實作，以及鄰近元件中示範如何恢復焦點的對話框測試。第三份再加入更多專案檔案，其中包含一套行為不同的舊版月曆。每份輸入最後都保留完全相同的未完成函式。",
+            "三組都設定相同的輸出長度上限，各生成幾次。記下等到第一行有用建議花了多久、需要手動修改幾處才能執行測試，以及模型用了幾次已淘汰的輔助函式。這些觀察能幫助團隊理解，為什麼增加輸入有時能改善結果，有時卻會引入干擾。上下文長度說明模型容納得下多少內容，實驗則能看出編輯器挑選的資料有沒有用。",
+            "接著讓每份候選測試分別跑過正常月曆與刻意修改的本機副本。副本仍會關閉月曆，卻把焦點留在文件主體。有效的回歸測試應該在正常版通過，在副本因為焦點位置錯誤而失敗。如果兩邊都通過，就回頭看看生成的程式碼究竟有沒有檢查焦點，還是只確認月曆已經消失。",
+            "最後在瀏覽器用鍵盤開啟月曆，按下 Escape，再按 Tab 繼續移動。把畫面上的焦點外框與下一個停留位置，對照最後採用的測試條件。團隊就能算出有多少次程式碼補全，確實抓到了鍵盤使用者會碰到的操作變化。"
+          ]
+        }
+      ],
+      "sources": [
+        { "label": "Vercel · River-1-Base on AI Gateway", "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway" },
+        { "label": "River AI · River-1-Base", "url": "https://huggingface.co/riverai-org/River-1-Base/blob/main/README.md" }
+      ]
+    }
+  }
+}
